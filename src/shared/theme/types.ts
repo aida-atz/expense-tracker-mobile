@@ -1,14 +1,12 @@
 import type { lightColors } from "./light";
-import type { spacing } from "./tokens/spacing";
-import type { radius } from "./tokens/radius";
 import type { borderWidth } from "./tokens/border";
-import type { typography } from "./tokens/typography";
+import type { icons } from "./tokens/icons";
+import type { radius } from "./tokens/radius";
 import type { shadows } from "./tokens/shadows";
-
+import type { spacing } from "./tokens/spacing";
+import type { typography } from "./tokens/typography";
 type DeepColorMap<T> = {
-  [K in keyof T]: T[K] extends string
-    ? string
-    : DeepColorMap<T[K]>;
+  [K in keyof T]: T[K] extends string ? string : DeepColorMap<T[K]>;
 };
 
 export type SemanticColors = DeepColorMap<typeof lightColors>;
@@ -22,4 +20,5 @@ export type Theme = {
   borderWidth: typeof borderWidth;
   typography: typeof typography;
   shadows: typeof shadows;
+  icons: typeof icons;
 };

@@ -80,4 +80,7 @@ export const lightColors = {
     grid: colors.neutral[200],
     axis: colors.neutral[500],
   },
+  skeleton: {
+    background: colors.neutral[200],
+  },
 } as const;

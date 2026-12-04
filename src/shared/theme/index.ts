@@ -10,4 +10,5 @@ export type {
 
 export type { TypographyVariant } from "./tokens/typography";
 
+export type { IconSize, IconStrokeWidth } from "./tokens/icons";
 export type { ShadowVariant } from "./tokens/shadows";

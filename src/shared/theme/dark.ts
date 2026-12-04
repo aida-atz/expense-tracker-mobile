@@ -92,4 +92,7 @@ export const darkColors = {
     grid: colors.neutral[700],
     axis: colors.neutral[400],
   },
+  skeleton: {
+    background: colors.neutral[700],
+  },
 } as const satisfies SemanticColors;
