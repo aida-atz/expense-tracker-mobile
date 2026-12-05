@@ -53,7 +53,11 @@ function AppContent() {
             backgroundColor: theme.colors.surface.background,
           },
         }}
-      />
+      >
+        <Stack.Screen name="index" />
+        <Stack.Screen name="(auth)" />
+        <Stack.Screen name="(main)" />
+      </Stack>
     </NavigationThemeProvider>
   );
 }

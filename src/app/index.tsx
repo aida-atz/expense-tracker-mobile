@@ -1,4 +1,5 @@
-import DashboardScreen from "@/features/dashboard/DashboardScreen";
-export default function DashboardPage() {
-  return <DashboardScreen />;
+import { Redirect } from "expo-router";
+
+export default function Index() {
+  return <Redirect href="/login" />;
 }
