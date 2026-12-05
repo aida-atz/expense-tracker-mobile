@@ -1,6 +1,9 @@
-import { useMemo, useState } from "react";
-
+import { useMemo } from "react";
 import { Keyboard, View } from "react-native";
+
+import { Controller, useForm } from "react-hook-form";
+
+import { zodResolver } from "@hookform/resolvers/zod";
 
 import { AlertCircle, ArrowRight, Mail } from "lucide-react-native";
 
@@ -10,16 +13,11 @@ import { useTheme } from "@/shared/theme";
 
 import { PasswordInput } from "../PasswordInput";
 
-import type { LoginCredentials } from "../../types/auth.types";
+import { loginSchema, type LoginFormValues } from "../../schemas/login.schema";
 
-import type { LoginFormErrors, LoginFormProps } from "./LoginForm.types";
+import type { LoginFormProps } from "./LoginForm.types";
 
 import { createLoginFormStyles } from "./LoginForm.styles";
-
-const initialValues: LoginCredentials = {
-  email: "",
-  password: "",
-};
 
 export function LoginForm({
   onSubmit,
@@ -30,57 +28,31 @@ export function LoginForm({
 
   const styles = useMemo(() => createLoginFormStyles(theme), [theme]);
 
-  const [values, setValues] = useState<LoginCredentials>(initialValues);
+  const {
+    control,
+    handleSubmit,
 
-  const [errors, setErrors] = useState<LoginFormErrors>({});
+    formState: { isSubmitting },
+  } = useForm<LoginFormValues>({
+    resolver: zodResolver(loginSchema),
 
-  function handleChange(field: keyof LoginCredentials, value: string) {
-    setValues((previous) => ({
-      ...previous,
-      [field]: value,
-    }));
+    defaultValues: {
+      email: "",
+      password: "",
+    },
 
-    setErrors((previous) => ({
-      ...previous,
-      [field]: undefined,
-    }));
-  }
+    mode: "onSubmit",
+    reValidateMode: "onChange",
 
-  function validate(): boolean {
-    const nextErrors: LoginFormErrors = {};
+    shouldFocusError: false,
+  });
 
-    const email = values.email.trim();
+  const isBusy = loading || isSubmitting;
 
-    if (!email) {
-      nextErrors.email = "Email is required";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      nextErrors.email = "Enter a valid email address";
-    }
-
-    if (!values.password) {
-      nextErrors.password = "Password is required";
-    }
-
-    setErrors(nextErrors);
-
-    return Object.keys(nextErrors).length === 0;
-  }
-
-  function handleSubmit() {
-    if (loading) {
-      return;
-    }
-
-    if (!validate()) {
-      return;
-    }
-
+  async function submit(values: LoginFormValues) {
     Keyboard.dismiss();
 
-    onSubmit({
-      email: values.email.trim(),
-      password: values.password,
-    });
+    await onSubmit(values);
   }
 
   return (
@@ -96,34 +68,52 @@ export function LoginForm({
       ) : null}
 
       <View style={styles.fields}>
-        <AppInput
-          label="Email address"
-          placeholder="you@example.com"
-          value={values.email}
-          onChangeText={(value) => handleChange("email", value)}
-          error={errors.email}
-          disabled={loading}
-          keyboardType="email-address"
-          autoCapitalize="none"
-          autoCorrect={false}
-          autoComplete="email"
-          required
-          size="lg"
-          leftIcon={({ color, size }) => (
-            <AppIcon icon={Mail} colorOverride={color} size={size} />
+        <Controller
+          control={control}
+          name="email"
+          render={({ field, fieldState }) => (
+            <AppInput
+              label="Email address"
+              placeholder="you@example.com"
+              value={field.value}
+              onChangeText={field.onChange}
+              onBlur={field.onBlur}
+              error={fieldState.error?.message}
+              disabled={isBusy}
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete="email"
+              required
+              size="lg"
+              leftIcon={({ color, size }) => (
+                <AppIcon icon={Mail} colorOverride={color} size={size} />
+              )}
+            />
           )}
         />
 
-        <PasswordInput
-          value={values.password}
-          onChangeText={(value) => handleChange("password", value)}
-          error={errors.password}
-          disabled={loading}
-          autoComplete="current-password"
-          returnKeyType="go"
-          onSubmitEditing={handleSubmit}
-          required
-          size="lg"
+        <Controller
+          control={control}
+          name="password"
+          render={({ field, fieldState }) => (
+            <PasswordInput
+              value={field.value}
+              onChangeText={field.onChange}
+              onBlur={field.onBlur}
+              error={fieldState.error?.message}
+              disabled={isBusy}
+              autoComplete="current-password"
+              returnKeyType="go"
+              onSubmitEditing={() => {
+                if (!isBusy) {
+                  void handleSubmit(submit)();
+                }
+              }}
+              required
+              size="lg"
+            />
+          )}
         />
       </View>
 
@@ -131,9 +121,13 @@ export function LoginForm({
         <AppButton
           fullWidth
           size="lg"
-          loading={loading}
+          loading={isBusy}
           loadingText="Signing in..."
-          onPress={handleSubmit}
+          onPress={() => {
+            if (!isBusy) {
+              void handleSubmit(submit)();
+            }
+          }}
           rightIcon={({ color, size }) => (
             <AppIcon icon={ArrowRight} colorOverride={color} size={size} />
           )}

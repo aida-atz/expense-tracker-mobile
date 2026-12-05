@@ -8,7 +8,3 @@ export type RegisterCredentials = {
   email: string;
   password: string;
 };
-
-export type RegisterFormValues = RegisterCredentials & {
-  confirmPassword: string;
-};

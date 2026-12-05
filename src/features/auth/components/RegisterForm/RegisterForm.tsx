@@ -1,45 +1,19 @@
-import { useMemo, useState } from "react";
-import { View, Keyboard } from "react-native";
-
-import {
-  User,
-  Mail,
-  ArrowRight,
-  AlertCircle,
-} from "lucide-react-native";
-
-import {
-  AppInput,
-  AppButton,
-  AppText,
-  AppIcon,
-} from "@/shared/components";
-
+import { AppButton, AppIcon, AppInput, AppText } from "@/shared/components";
 import { useTheme } from "@/shared/theme";
-
+import { zodResolver } from "@hookform/resolvers/zod";
+import { AlertCircle, ArrowRight, Mail, User } from "lucide-react-native";
+import { useMemo } from "react";
+import { Controller, useForm, useWatch } from "react-hook-form";
+import { Keyboard, View } from "react-native";
+import {
+  registerSchema,
+  type RegisterFormValues,
+} from "../../schemas/register.schema";
+import type { RegisterCredentials } from "../../types/auth.types";
 import { PasswordInput } from "../PasswordInput";
 import { PasswordStrength } from "../PasswordStrength";
-
-import type {
-  RegisterFormValues,
-  RegisterCredentials,
-} from "../../types/auth.types";
-
-import type {
-  RegisterFormProps,
-  RegisterFormErrors,
-} from "./RegisterForm.types";
-
-import {
-  createRegisterFormStyles,
-} from "./RegisterForm.styles";
-
-const initialValues: RegisterFormValues = {
-  name: "",
-  email: "",
-  password: "",
-  confirmPassword: "",
-};
+import { createRegisterFormStyles } from "./RegisterForm.styles";
+import type { RegisterFormProps } from "./RegisterForm.types";
 
 export function RegisterForm({
   onSubmit,
@@ -48,98 +22,43 @@ export function RegisterForm({
 }: RegisterFormProps) {
   const { theme } = useTheme();
 
-  const styles = useMemo(
-    () => createRegisterFormStyles(theme),
-    [theme]
-  );
+  const styles = useMemo(() => createRegisterFormStyles(theme), [theme]);
 
-  const [values, setValues] =
-    useState<RegisterFormValues>(initialValues);
+  const {
+    control,
+    handleSubmit,
+    trigger,
 
-  const [errors, setErrors] =
-    useState<RegisterFormErrors>({});
+    formState: { isSubmitting, isSubmitted },
+  } = useForm<RegisterFormValues>({
+    resolver: zodResolver(registerSchema),
 
-  function handleChange(
-    field: keyof RegisterFormValues,
-    value: string
-  ) {
-    setValues((previous) => ({
-      ...previous,
-      [field]: value,
-    }));
+    defaultValues: {
+      name: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+    },
 
-    setErrors((previous) => ({
-      ...previous,
-      [field]: undefined,
+    mode: "onSubmit",
+    reValidateMode: "onChange",
 
-      ...(field === "password" && {
-        confirmPassword: undefined,
-      }),
-    }));
-  }
+    shouldFocusError: false,
+  });
 
-  function validate(): boolean {
-    const nextErrors: RegisterFormErrors = {};
+  const password = useWatch({
+    control,
+    name: "password",
+  });
 
-    const name = values.name.trim();
-    const email = values.email.trim();
+  const isBusy = loading || isSubmitting;
 
-    // Name validation
-    if (!name) {
-      nextErrors.name = "Full name is required";
-    } else if (name.length < 2) {
-      nextErrors.name =
-        "Name must contain at least 2 characters";
-    }
-
-    // Email validation
-    if (!email) {
-      nextErrors.email = "Email is required";
-    } else if (
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-    ) {
-      nextErrors.email =
-        "Enter a valid email address";
-    }
-
-    // Password validation
-    if (!values.password) {
-      nextErrors.password = "Password is required";
-    } else if (values.password.length < 8) {
-      nextErrors.password =
-        "Password must contain at least 8 characters";
-    }
-
-    // Confirm password validation
-    if (!values.confirmPassword) {
-      nextErrors.confirmPassword =
-        "Please confirm your password";
-    } else if (
-      values.password !== values.confirmPassword
-    ) {
-      nextErrors.confirmPassword =
-        "Passwords do not match";
-    }
-
-    setErrors(nextErrors);
-
-    return Object.keys(nextErrors).length === 0;
-  }
-
-  async function handleSubmit() {
-    if (loading) {
-      return;
-    }
-
-    if (!validate()) {
-      return;
-    }
-
+  async function submit(values: RegisterFormValues) {
     Keyboard.dismiss();
 
     const credentials: RegisterCredentials = {
-      name: values.name.trim(),
-      email: values.email.trim(),
+      name: values.name,
+      email: values.email,
       password: values.password,
     };
 
@@ -149,147 +68,131 @@ export function RegisterForm({
   return (
     <View style={styles.container}>
       {error ? (
-        <View
-          style={styles.errorContainer}
-          accessibilityLiveRegion="polite"
-        >
-          <AppIcon
-            icon={AlertCircle}
-            color="error"
-            size="md"
-          />
+        <View style={styles.errorContainer} accessibilityLiveRegion="polite">
+          <AppIcon icon={AlertCircle} color="error" size="md" />
 
-          <AppText
-            variant="bodySmall"
-            color="error"
-            style={styles.errorText}
-          >
+          <AppText variant="bodySmall" color="error" style={styles.errorText}>
             {error}
           </AppText>
         </View>
       ) : null}
 
       <View style={styles.fields}>
-        <AppInput
-          label="Full name"
-          placeholder="Enter your full name"
-
-          value={values.name}
-          onChangeText={(value) =>
-            handleChange("name", value)
-          }
-
-          error={errors.name}
-          disabled={loading}
-
-          autoComplete="name"
-          autoCapitalize="words"
-
-          required
-          size="lg"
-
-          leftIcon={({ color, size }) => (
-            <AppIcon
-              icon={User}
-              size={size}
-              colorOverride={color}
+        <Controller
+          control={control}
+          name="name"
+          render={({ field, fieldState }) => (
+            <AppInput
+              label="Full name"
+              placeholder="Enter your full name"
+              value={field.value}
+              onChangeText={field.onChange}
+              onBlur={field.onBlur}
+              error={fieldState.error?.message}
+              disabled={isBusy}
+              autoComplete="name"
+              autoCapitalize="words"
+              required
+              size="lg"
+              leftIcon={({ color, size }) => (
+                <AppIcon icon={User} size={size} colorOverride={color} />
+              )}
             />
           )}
         />
 
-        <AppInput
-          label="Email address"
-          placeholder="you@example.com"
-
-          value={values.email}
-          onChangeText={(value) =>
-            handleChange("email", value)
-          }
-
-          error={errors.email}
-          disabled={loading}
-
-          keyboardType="email-address"
-          autoComplete="email"
-          autoCapitalize="none"
-          autoCorrect={false}
-
-          required
-          size="lg"
-
-          leftIcon={({ color, size }) => (
-            <AppIcon
-              icon={Mail}
-              size={size}
-              colorOverride={color}
+        <Controller
+          control={control}
+          name="email"
+          render={({ field, fieldState }) => (
+            <AppInput
+              label="Email address"
+              placeholder="you@example.com"
+              value={field.value}
+              onChangeText={field.onChange}
+              onBlur={field.onBlur}
+              error={fieldState.error?.message}
+              disabled={isBusy}
+              keyboardType="email-address"
+              autoComplete="email"
+              autoCapitalize="none"
+              autoCorrect={false}
+              required
+              size="lg"
+              leftIcon={({ color, size }) => (
+                <AppIcon icon={Mail} size={size} colorOverride={color} />
+              )}
             />
           )}
         />
 
         <View style={styles.passwordGroup}>
-          <PasswordInput
-            label="Password"
-            placeholder="Create a password"
+          <Controller
+            control={control}
+            name="password"
+            render={({ field, fieldState }) => (
+              <PasswordInput
+                label="Password"
+                placeholder="Create a password"
+                value={field.value}
+                onChangeText={(value) => {
+                  field.onChange(value);
 
-            value={values.password}
-            onChangeText={(value) =>
-              handleChange("password", value)
-            }
-
-            error={errors.password}
-            disabled={loading}
-
-            autoComplete="new-password"
-
-            required
-            size="lg"
+                  if (isSubmitted) {
+                    void trigger("confirmPassword");
+                  }
+                }}
+                onBlur={field.onBlur}
+                error={fieldState.error?.message}
+                disabled={isBusy}
+                autoComplete="new-password"
+                required
+                size="lg"
+              />
+            )}
           />
 
-          <PasswordStrength
-            password={values.password}
-          />
+          <PasswordStrength password={password} />
         </View>
 
-        <PasswordInput
-          label="Confirm password"
-          placeholder="Repeat your password"
-
-          value={values.confirmPassword}
-          onChangeText={(value) =>
-            handleChange(
-              "confirmPassword",
-              value
-            )
-          }
-
-          error={errors.confirmPassword}
-          disabled={loading}
-
-          autoComplete="new-password"
-
-          returnKeyType="go"
-          onSubmitEditing={handleSubmit}
-
-          required
-          size="lg"
+        <Controller
+          control={control}
+          name="confirmPassword"
+          render={({ field, fieldState }) => (
+            <PasswordInput
+              label="Confirm password"
+              placeholder="Repeat your password"
+              value={field.value}
+              onChangeText={field.onChange}
+              onBlur={field.onBlur}
+              error={fieldState.error?.message}
+              disabled={isBusy}
+              autoComplete="new-password"
+              returnKeyType="go"
+              onSubmitEditing={() => {
+                if (!isBusy) {
+                  void handleSubmit(submit)();
+                }
+              }}
+              required
+              size="lg"
+            />
+          )}
         />
       </View>
 
       <AppButton
         fullWidth
         size="lg"
-
-        loading={loading}
+        loading={isBusy}
         loadingText="Creating account..."
-
-        onPress={handleSubmit}
-
+        onPress={() => {
+          if (!isBusy) {
+            void handleSubmit(submit)();
+          }
+        }}
         rightIcon={({ color, size }) => (
-          <AppIcon
-            icon={ArrowRight}
-            size={size}
-            colorOverride={color}
-          />
+          <AppIcon icon={ArrowRight} size={size} colorOverride={color} />
         )}
       >
         Create Account

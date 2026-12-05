@@ -1,3 +1,2 @@
 export { LoginForm } from "./LoginForm";
-
-export type { LoginFormErrors, LoginFormProps } from "./LoginForm.types";
+export type { LoginFormProps } from "./LoginForm.types";
