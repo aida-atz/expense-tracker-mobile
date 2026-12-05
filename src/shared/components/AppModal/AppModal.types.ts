@@ -1,0 +1,26 @@
+import type { ReactNode } from "react";
+import type { StyleProp, ViewStyle } from "react-native";
+export type ModalSize = "sm" | "md" | "lg" | "xl";
+export type ModalAnimation = "none" | "fade" | "slide";
+export type AppModalProps = {
+  visible: boolean;
+  onClose: () => void;
+  title?: string;
+  description?: string;
+  size?: ModalSize;
+  animation?: ModalAnimation;
+  closeOnBackdropPress?: boolean;
+  closeOnBackPress?: boolean;
+  showCloseButton?: boolean;
+  dismissible?: boolean;
+  scrollable?: boolean;
+  keyboardAvoiding?: boolean;
+  keyboardVerticalOffset?: number;
+  header?: ReactNode;
+  footer?: ReactNode;
+  children?: ReactNode;
+  accessibilityLabel?: string;
+  onShow?: () => void;
+  style?: StyleProp<ViewStyle>;
+  contentStyle?: StyleProp<ViewStyle>;
+};

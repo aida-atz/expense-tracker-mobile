@@ -1,4 +1,4 @@
-import { AppSkeleton } from "@/shared/components";
+import { AppDivider, AppText } from "@/shared/components";
 import type { Theme, ThemePreference } from "@/shared/theme";
 import { useTheme } from "@/shared/theme";
 import { useState } from "react";
@@ -240,7 +240,7 @@ export default function ThemeTestScreen() {
           accessibilityLabel="Delete transaction"
         /> */}
       {/* </View> */}
-      <AppSkeleton variant="text" />
+      {/* <AppSkeleton variant="text" />
 
       <AppSkeleton variant="text" width="60%" />
 
@@ -252,7 +252,103 @@ export default function ThemeTestScreen() {
 
       <AppSkeleton width="100%" height={60} animated={false} />
 
-      <AppSkeleton width="100%" height={60} duration={1500} />
+      <AppSkeleton width="100%" height={60} duration={1500} /> */}
+      {/* <AppEmptyState
+        icon={Wallet}
+        title="No transactions yet"
+        description="Add your first transaction."
+        action={{
+          label: "Add Transaction",
+          onPress: () => console.log("Add transaction"),
+        }}
+      />
+
+      <AppEmptyState
+        variant="search"
+        title="No results found"
+        description="Try changing your filters."
+        size="sm"
+        action={{
+          label: "Clear Filters",
+          variant: "outline",
+          onPress: () => console.log("Clear filters"),
+        }}
+      />
+
+      <AppEmptyState
+        variant="error"
+        title="Something went wrong"
+        description="Unable to load your data."
+        action={{
+          label: "Try Again",
+          onPress: () => console.log("Retry"),
+        }}
+        secondaryAction={{
+          label: "Go Back",
+          onPress: () => console.log("Go back"),
+        }}
+      />
+
+      <AppEmptyState
+        variant="success"
+        title="You're all caught up"
+        description="No pending notifications."
+      /> */}
+      {/* <AppAvatar name="Jane Doe" />
+
+      <AppAvatar name="Jane Doe" size="xl" variant="brand" />
+
+      <AppAvatar name="Jane Doe" size="xl" shape="rounded" variant="accent" />
+
+      <AppAvatar size="lg" />
+
+      <AppAvatar name="Jane Doe" size="xl" status="online" />
+
+      <AppAvatar name="Jane Doe" size="xl" status="busy" />
+
+      <AppAvatar
+        name="Jane Doe"
+        size="2xl"
+        source={{
+          uri: "https://i.pravatar.cc/150?img=47",
+        }}
+      />
+
+      <AppAvatar
+        name="Jane Doe"
+        size="2xl"
+        source={{
+          uri: "https://example.invalid/avatar.jpg",
+        }}
+      /> */}
+      {/* Horizontal */}
+      <AppDivider />
+
+      <AppDivider variant="dashed" color="strong" />
+
+      <AppDivider variant="dotted" thickness={2} />
+
+      {/* Label */}
+      <AppDivider label="OR" />
+
+      <AppDivider label="Continue" labelPosition="start" />
+
+      <AppDivider label="Finish" labelPosition="end" />
+
+      {/* Vertical */}
+      <View
+        style={{
+          height: 60,
+          flexDirection: "row",
+          alignItems: "center",
+        }}
+      >
+        <AppText>Income</AppText>
+
+        <AppDivider orientation="vertical" spacing={12} />
+
+        <AppText>Expense</AppText>
+      </View>
     </View>
   );
 }

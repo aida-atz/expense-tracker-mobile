@@ -95,4 +95,17 @@ export const darkColors = {
   skeleton: {
     background: colors.neutral[700],
   },
+  overlay: {
+    backdrop: "rgba(0, 0, 0, 0.75)",
+  },
+  switch: {
+    trackOff: colors.neutral[600],
+    thumbOff: colors.neutral[200],
+    trackOn: colors.lime[400],
+    thumbOn: colors.navy[900],
+    trackSuccess: colors.green[300],
+    thumbSuccess: colors.navy[900],
+    trackDisabled: colors.neutral[800],
+    thumbDisabled: colors.neutral[500],
+  },
 } as const satisfies SemanticColors;

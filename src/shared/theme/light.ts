@@ -83,4 +83,20 @@ export const lightColors = {
   skeleton: {
     background: colors.neutral[200],
   },
+  overlay: {
+    backdrop: "rgba(15, 23, 42, 0.55)",
+  },
+  switch: {
+    trackOff: colors.neutral[300],
+    thumbOff: colors.white,
+
+    trackOn: colors.lime[400],
+    thumbOn: colors.navy[900],
+
+    trackSuccess: colors.green[700],
+    thumbSuccess: colors.white,
+
+    trackDisabled: colors.neutral[200],
+    thumbDisabled: colors.neutral[400],
+  },
 } as const;
