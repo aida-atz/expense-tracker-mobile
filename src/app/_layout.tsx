@@ -3,9 +3,9 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useMemo } from "react";
 
-import { ThemeProvider as NavigationThemeProvider } from "expo-router/react-navigation";
-
+import { AuthProvider } from "@/features/auth";
 import { ThemeProvider, useTheme } from "@/shared/theme";
+import { ThemeProvider as NavigationThemeProvider } from "expo-router/react-navigation";
 
 import { useAppFonts } from "@/shared/theme/useAppFonts";
 
@@ -43,29 +43,34 @@ function AppContent() {
   }
 
   return (
-    <NavigationThemeProvider value={navigationTheme}>
-      <StatusBar style={mode === "dark" ? "light" : "dark"} />
+    <ThemeProvider>
+      <AuthProvider>
+        <NavigationThemeProvider value={navigationTheme}>
+          <StatusBar style={mode === "dark" ? "light" : "dark"} />
 
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: {
-            backgroundColor: theme.colors.surface.background,
-          },
-        }}
-      >
-        <Stack.Screen name="index" />
-        <Stack.Screen name="(auth)" />
-        <Stack.Screen name="(main)" />
-      </Stack>
-    </NavigationThemeProvider>
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              contentStyle: {
+                backgroundColor: theme.colors.surface.background,
+              },
+            }}
+          >
+            <Stack.Screen name="index" />
+            <Stack.Screen name="(auth)" />
+            <Stack.Screen name="(main)" />
+          </Stack>
+        </NavigationThemeProvider>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
-
 export default function RootLayout() {
   return (
     <ThemeProvider>
-      <AppContent />
+      <AuthProvider>
+        <AppContent />
+      </AuthProvider>
     </ThemeProvider>
   );
 }

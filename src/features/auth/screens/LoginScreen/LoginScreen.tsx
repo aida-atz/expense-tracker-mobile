@@ -4,13 +4,13 @@ import { useRouter } from "expo-router";
 import { useMemo, useState } from "react";
 import { View } from "react-native";
 import { AuthFooter, AuthHeader, LoginForm } from "../../components";
-import { authService } from "../../services";
+import { useAuth } from "../../hooks";
 import type { LoginCredentials } from "../../types/auth.types";
 import { getAuthErrorMessage } from "../../utils/getAuthErrorMessage";
 import { createLoginScreenStyles } from "./LoginScreen.styles";
 export function LoginScreen() {
   const router = useRouter();
-
+  const { login, isInitializing, isAuthBusy } = useAuth();
   const { theme } = useTheme();
 
   const styles = useMemo(() => createLoginScreenStyles(theme), [theme]);
@@ -22,20 +22,19 @@ export function LoginScreen() {
   const [message, setMessage] = useState<string>();
 
   async function handleLogin(credentials: LoginCredentials) {
-    if (loading) return;
+    if (isInitializing || isAuthBusy) {
+      return;
+    }
 
-    setLoading(true);
     setError("");
     setMessage("");
 
     try {
-      await authService.login(credentials);
+      await login(credentials);
 
-      setMessage("Login successful!");
+      router.push("/auth-context-test");
     } catch (error) {
       setError(getAuthErrorMessage(error, "login"));
-    } finally {
-      setLoading(false);
     }
   }
 

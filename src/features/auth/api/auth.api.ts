@@ -1,6 +1,7 @@
 import { apiClient } from "@/shared/api";
 
 import type {
+  CurrentUserResponse,
   LoginRequest,
   LoginResponse,
   RegisterRequest,
@@ -22,6 +23,11 @@ export const authApi = {
       "/auth/register",
       credentials,
     );
+
+    return response.data;
+  },
+  async getCurrentUser(): Promise<CurrentUserResponse> {
+    const response = await apiClient.get<CurrentUserResponse>("/auth/me");
 
     return response.data;
   },

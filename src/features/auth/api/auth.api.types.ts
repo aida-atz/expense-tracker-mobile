@@ -28,3 +28,9 @@ export type RegisterResponse = {
     user: AuthUser;
   };
 };
+export type CurrentUserResponse = {
+  status: "success";
+  data: {
+    user: AuthUser;
+  };
+};

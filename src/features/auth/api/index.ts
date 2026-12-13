@@ -2,7 +2,8 @@ export { authApi } from "./auth.api";
 
 export type {
   AuthUser,
+  CurrentUserResponse,
+  LoginRequest,
   RegisterRequest,
   RegisterResponse,
-  LoginRequest,
 } from "./auth.api.types";
