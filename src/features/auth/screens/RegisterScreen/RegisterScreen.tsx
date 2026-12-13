@@ -1,18 +1,13 @@
+import { AppScreen, AppText } from "@/shared/components";
+import { useTheme } from "@/shared/theme";
+import { useRouter } from "expo-router";
 import { useMemo, useState } from "react";
 import { View } from "react-native";
-
-import { useRouter } from "expo-router";
-
-import { AppScreen, AppText } from "@/shared/components";
-
-import { useTheme } from "@/shared/theme";
-
 import { AuthFooter, AuthHeader, RegisterForm } from "../../components";
-
+import { authService } from "../../services";
 import type { RegisterCredentials } from "../../types/auth.types";
-
+import { getAuthErrorMessage } from "../../utils/getAuthErrorMessage";
 import { createRegisterScreenStyles } from "./RegisterScreen.styles";
-
 export function RegisterScreen() {
   const router = useRouter();
 
@@ -27,32 +22,21 @@ export function RegisterScreen() {
   const [message, setMessage] = useState<string>();
 
   async function handleRegister(credentials: RegisterCredentials) {
-    if (loading) {
-      return;
-    }
+    if (loading) return;
 
     setLoading(true);
-    setError(undefined);
-    setMessage(undefined);
+    setError("");
+    setMessage("");
 
     try {
-      // Simulated API request
-      await new Promise<void>((resolve) => {
-        setTimeout(resolve, 1500);
+      await authService.register({
+        email: credentials.email,
+        password: credentials.password,
       });
 
-      // Simulate duplicate email error
-      if (credentials.email.toLowerCase() === "existing@example.com") {
-        setError("An account with this email already exists.");
-
-        return;
-      }
-
-      setMessage(
-        "Registration form submitted successfully. API integration is pending.",
-      );
-    } catch {
-      setError("Something went wrong. Please try again.");
+      setMessage("Account created successfully!");
+    } catch (error) {
+      setError(getAuthErrorMessage(error, "register"));
     } finally {
       setLoading(false);
     }

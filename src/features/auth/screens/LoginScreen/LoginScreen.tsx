@@ -1,18 +1,13 @@
-import { useMemo, useState } from "react";
-
-import { useRouter } from "expo-router";
-import { View } from "react-native";
-
 import { AppScreen, AppText } from "@/shared/components";
-
 import { useTheme } from "@/shared/theme";
-
+import { useRouter } from "expo-router";
+import { useMemo, useState } from "react";
+import { View } from "react-native";
 import { AuthFooter, AuthHeader, LoginForm } from "../../components";
-
+import { authService } from "../../services";
 import type { LoginCredentials } from "../../types/auth.types";
-
+import { getAuthErrorMessage } from "../../utils/getAuthErrorMessage";
 import { createLoginScreenStyles } from "./LoginScreen.styles";
-
 export function LoginScreen() {
   const router = useRouter();
 
@@ -27,29 +22,18 @@ export function LoginScreen() {
   const [message, setMessage] = useState<string>();
 
   async function handleLogin(credentials: LoginCredentials) {
-    if (loading) {
-      return;
-    }
+    if (loading) return;
 
     setLoading(true);
-    setError(undefined);
-    setMessage(undefined);
+    setError("");
+    setMessage("");
 
     try {
-      // Simulated API request
-      await new Promise<void>((resolve) => {
-        setTimeout(resolve, 1500);
-      });
+      await authService.login(credentials);
 
-      // Test error handling with fictional data.
-      if (credentials.email.toLowerCase() === "error@example.com") {
-        setError("Invalid email or password.");
-        return;
-      }
-
-      setMessage("Form submitted successfully. API integration is pending.");
-    } catch {
-      setError("Something went wrong. Please try again.");
+      setMessage("Login successful!");
+    } catch (error) {
+      setError(getAuthErrorMessage(error, "login"));
     } finally {
       setLoading(false);
     }

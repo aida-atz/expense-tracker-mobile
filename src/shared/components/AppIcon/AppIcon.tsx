@@ -1,6 +1,6 @@
 import type { Theme } from "@/shared/theme";
 import { useTheme } from "@/shared/theme";
-
+import { Platform } from "react-native";
 import type { AppIconProps, IconColor } from "./AppIcon.types";
 
 function resolveIconColor(theme: Theme, color: IconColor): string {
@@ -41,7 +41,8 @@ export function AppIcon({
       size={resolvedSize}
       color={resolvedColor}
       strokeWidth={theme.icons.strokeWidth[strokeWidth]}
-      accessible={false}
+      accessible={Platform.OS === "web" ? undefined : false}
+      aria-hidden={Platform.OS === "web" ? true : undefined}
     />
   );
 }
