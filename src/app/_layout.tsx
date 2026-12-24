@@ -1,11 +1,18 @@
 import { Stack } from "expo-router";
+
 import * as SplashScreen from "expo-splash-screen";
+
 import { StatusBar } from "expo-status-bar";
+
 import { useEffect, useMemo } from "react";
 
-import { AuthProvider } from "@/features/auth";
-import { ThemeProvider, useTheme } from "@/shared/theme";
 import { ThemeProvider as NavigationThemeProvider } from "expo-router/react-navigation";
+
+import { AuthProvider } from "@/features/auth";
+
+import { useAuth } from "@/features/auth/hooks/useAuth";
+
+import { ThemeProvider, useTheme } from "@/shared/theme";
 
 import { useAppFonts } from "@/shared/theme/useAppFonts";
 
@@ -18,11 +25,14 @@ void SplashScreen.preventAutoHideAsync().catch((error) => {
 function AppContent() {
   const { theme, mode, isHydrated } = useTheme();
 
+  const { isAuthenticated, isInitializing } = useAuth();
+
   const { fontsLoaded, fontError } = useAppFonts();
 
   const navigationTheme = useMemo(() => createNavigationTheme(theme), [theme]);
 
-  const isAppReady = isHydrated && (fontsLoaded || !!fontError);
+  const isAppReady =
+    isHydrated && (fontsLoaded || !!fontError) && !isInitializing;
 
   useEffect(() => {
     if (fontError) {
@@ -43,28 +53,31 @@ function AppContent() {
   }
 
   return (
-    <ThemeProvider>
-      <AuthProvider>
-        <NavigationThemeProvider value={navigationTheme}>
-          <StatusBar style={mode === "dark" ? "light" : "dark"} />
+    <NavigationThemeProvider value={navigationTheme}>
+      <StatusBar style={mode === "dark" ? "light" : "dark"} />
 
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              contentStyle: {
-                backgroundColor: theme.colors.surface.background,
-              },
-            }}
-          >
-            <Stack.Screen name="index" />
-            <Stack.Screen name="(auth)" />
-            <Stack.Screen name="(main)" />
-          </Stack>
-        </NavigationThemeProvider>
-      </AuthProvider>
-    </ThemeProvider>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: {
+            backgroundColor: theme.colors.surface.background,
+          },
+        }}
+      >
+        <Stack.Screen name="index" />
+
+        <Stack.Protected guard={!isAuthenticated} redirectTo="/">
+          <Stack.Screen name="(auth)" />
+        </Stack.Protected>
+
+        <Stack.Protected guard={isAuthenticated} redirectTo="/">
+          <Stack.Screen name="(main)" />
+        </Stack.Protected>
+      </Stack>
+    </NavigationThemeProvider>
   );
 }
+
 export default function RootLayout() {
   return (
     <ThemeProvider>

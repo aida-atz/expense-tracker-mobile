@@ -31,8 +31,6 @@ export function LoginScreen() {
 
     try {
       await login(credentials);
-
-      router.push("/auth-context-test");
     } catch (error) {
       setError(getAuthErrorMessage(error, "login"));
     }

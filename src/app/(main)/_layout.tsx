@@ -14,7 +14,15 @@ export default function MainLayout() {
         },
       }}
     >
-      <Stack.Screen name="dashboard" />
+      <Stack.Screen name="(tabs)" />
+
+      <Stack.Screen
+        name="transactions/create"
+        options={{
+          presentation: "modal",
+          animation: "slide_from_bottom",
+        }}
+      />
     </Stack>
   );
 }
