@@ -24,6 +24,13 @@ export default function MainLayout() {
             animation: "slide_from_bottom",
           }}
         />
+        <Stack.Screen
+          name="transactions/[id]"
+          options={{
+            presentation: "modal",
+            animation: "slide_from_bottom",
+          }}
+        />
       </Stack>
     </AppQueryProvider>
   );

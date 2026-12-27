@@ -14,6 +14,11 @@ export const transactionKeys = {
 
   infinite: (params: InfiniteTransactionsParams) =>
     [...transactionKeys.infiniteLists(), params] as const,
+
+  details: () => [...transactionKeys.all, "detail"] as const,
+
+  detail: (id: string) => [...transactionKeys.details(), id] as const,
+
   monthlyReports: () => [...transactionKeys.all, "monthly-report"] as const,
 
   monthlyReport: (year: number) =>

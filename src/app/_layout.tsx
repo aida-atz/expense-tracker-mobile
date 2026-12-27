@@ -1,22 +1,14 @@
-import { Stack } from "expo-router";
-
-import * as SplashScreen from "expo-splash-screen";
-
-import { StatusBar } from "expo-status-bar";
-
-import { useEffect, useMemo } from "react";
-
-import { ThemeProvider as NavigationThemeProvider } from "expo-router/react-navigation";
-
 import { AuthProvider } from "@/features/auth";
-
 import { useAuth } from "@/features/auth/hooks/useAuth";
-
 import { ThemeProvider, useTheme } from "@/shared/theme";
-
-import { useAppFonts } from "@/shared/theme/useAppFonts";
-
 import { createNavigationTheme } from "@/shared/theme/navigationTheme";
+import { useAppFonts } from "@/shared/theme/useAppFonts";
+import { ToastProvider } from "@/shared/toast";
+import { Stack } from "expo-router";
+import { ThemeProvider as NavigationThemeProvider } from "expo-router/react-navigation";
+import * as SplashScreen from "expo-splash-screen";
+import { StatusBar } from "expo-status-bar";
+import { useEffect, useMemo } from "react";
 
 void SplashScreen.preventAutoHideAsync().catch((error) => {
   console.error("Failed to retain splash screen:", error);
@@ -81,7 +73,9 @@ export default function RootLayout() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <AppContent />
+        <ToastProvider>
+          <AppContent />
+        </ToastProvider>
       </AuthProvider>
     </ThemeProvider>
   );

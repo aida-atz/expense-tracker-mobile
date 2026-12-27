@@ -1,6 +1,8 @@
 export { transactionsApi } from "./transactions.api";
 
 export type {
+  CreateTransactionRequest,
+  CreateTransactionResponse,
   GetTransactionsParams,
   MonthlyReportData,
   MonthlyReportItem,
@@ -9,6 +11,7 @@ export type {
   TransactionDTO,
   TransactionListData,
   TransactionPagination,
+  TransactionResponse,
   TransactionsResponse,
   TransactionType,
 } from "./transactions.api.types";

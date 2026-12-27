@@ -62,3 +62,17 @@ export type MonthlyReportResponse = {
   status: "success";
   data: MonthlyReportData;
 };
+export type CreateTransactionRequest = {
+  amount: number;
+  categoryId: string;
+  description?: string;
+};
+export type TransactionResponse = {
+  status: "success";
+
+  data: {
+    transaction: TransactionDTO;
+  };
+};
+export type CreateTransactionResponse = TransactionResponse;
+

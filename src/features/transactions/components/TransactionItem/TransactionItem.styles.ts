@@ -42,4 +42,12 @@ export const styles = StyleSheet.create({
     flexShrink: 1,
     fontVariant: ["tabular-nums"],
   },
+  pressed: {
+    opacity: 0.65,
+    transform: [
+      {
+        scale: 0.99,
+      },
+    ],
+  },
 });

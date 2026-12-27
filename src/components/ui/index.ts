@@ -90,3 +90,5 @@ export { AppSwitch } from "./AppSwitch";
 export type { AppSwitchProps, SwitchSize, SwitchVariant } from "./AppSwitch";
 export { AppText } from "./AppText";
 export type { AppTextProps, TextColor } from "./AppText";
+export { AppToast } from "./AppToast";
+export type { AppToastProps, ToastVariant } from "./AppToast";
