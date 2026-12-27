@@ -33,6 +33,7 @@ export type {
 } from "./AppCard";
 export { AppChip } from "./AppChip";
 export type { AppChipProps } from "./AppChip";
+export { AppConfirmDialog } from "./AppConfirmDialog";
 export { AppDivider } from "./AppDivider";
 export type {
   AppDividerProps,
@@ -92,3 +93,7 @@ export { AppText } from "./AppText";
 export type { AppTextProps, TextColor } from "./AppText";
 export { AppToast } from "./AppToast";
 export type { AppToastProps, ToastVariant } from "./AppToast";
+export type {
+  AppConfirmDialogProps,
+  ConfirmDialogVariant,
+} from "./AppConfirmDialog";

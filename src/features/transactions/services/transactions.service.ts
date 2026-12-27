@@ -5,6 +5,7 @@ import type {
   MonthlyReportData,
   TransactionDTO,
   TransactionListData,
+  UpdateTransactionRequest,
 } from "../api";
 import {
   toCreateTransactionRequest,
@@ -41,5 +42,18 @@ export const transactionsService = {
     const response = await transactionsApi.createTransaction(body);
 
     return response.data.transaction;
+  },
+  async updateTransaction(
+    id: string,
+    changes: UpdateTransactionRequest,
+  ): Promise<TransactionDTO> {
+    const response = await transactionsApi.updateTransaction(id, changes);
+
+    return response.data.transaction;
+  },
+  async deleteTransaction(id: string): Promise<string> {
+    const response = await transactionsApi.deleteTransaction(id);
+
+    return response.data.transaction.id;
   },
 };

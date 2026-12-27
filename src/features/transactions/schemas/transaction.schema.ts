@@ -1,5 +1,5 @@
 import { z } from "zod";
-
+import type { TransactionDTO, UpdateTransactionRequest } from "../api";
 const amountSchema = z
   .string()
   .trim()
@@ -9,7 +9,8 @@ const amountSchema = z
   })
   .transform((value) => Number(value.replace(",", ".")))
   .pipe(
-    z.number()
+    z
+      .number()
       .positive({ error: "Amount must be greater than zero." })
       .max(9_999_999_999.99, { error: "Amount exceeds the limit." }),
   );
@@ -17,7 +18,8 @@ const amountSchema = z
 export const transactionSchema = z.object({
   type: z.enum(["EXPENSE", "INCOME"]),
   amount: amountSchema,
-  categoryId: z.string()
+  categoryId: z
+    .string()
     .nullable()
     .transform((value) => value ?? "")
     .pipe(z.uuid({ error: "Select a category." })),
@@ -47,4 +49,25 @@ export function toCreateTransactionRequest({
     ...(description ? { description } : {}),
   };
 }
+export function toUpdateTransactionRequest(
+  original: TransactionDTO,
+  values: ValidatedTransaction,
+): UpdateTransactionRequest {
+  const changes: UpdateTransactionRequest = {};
 
+  if (values.amount !== Number(original.amount)) {
+    changes.amount = values.amount;
+  }
+
+  if (values.categoryId !== original.categoryId) {
+    changes.categoryId = values.categoryId;
+  }
+
+  const originalDescription = original.description?.trim() ?? "";
+
+  if (values.description !== originalDescription) {
+    changes.description = values.description;
+  }
+
+  return changes;
+}

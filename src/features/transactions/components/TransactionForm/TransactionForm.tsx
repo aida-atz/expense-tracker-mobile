@@ -1,7 +1,7 @@
-import { useMemo, useRef } from "react";
-import { ActivityIndicator, Keyboard, View } from "react-native";
-import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMemo, useRef } from "react";
+import { Controller, useForm, useWatch } from "react-hook-form";
+import { ActivityIndicator, Keyboard, View } from "react-native";
 
 import {
   AppButton,
@@ -49,9 +49,11 @@ function saveErrorMessage(error: unknown) {
 
 export function TransactionForm({
   initialValues = transactionDefaults,
+  initialCategory,
   onSubmit,
   onCancel,
   submitLabel,
+  mode = "create",
 }: TransactionFormProps) {
   const { theme } = useTheme();
   const styles = useMemo(() => createTransactionFormStyles(theme), [theme]);
@@ -62,7 +64,7 @@ export function TransactionForm({
     setValue,
     setError,
     clearErrors,
-    formState: { isSubmitting, errors },
+    formState: { isSubmitting, isDirty, errors },
   } = useForm<TransactionFormValues, unknown, ValidatedTransaction>({
     defaultValues: initialValues,
     resolver: zodResolver(transactionSchema),
@@ -73,13 +75,34 @@ export function TransactionForm({
 
   const type = useWatch({ control, name: "type" });
   const query = useCategories({ type });
-  const options = (query.data ?? []).filter(
+  const activeCategories = (query.data ?? []).filter(
     (item) => item.type === type && !item.isArchived,
   );
 
+  const shouldIncludeInitialCategory =
+    mode === "edit" &&
+    initialCategory !== undefined &&
+    initialCategory.type === type &&
+    !activeCategories.some((item) => item.id === initialCategory.id);
+
+  const options =
+    shouldIncludeInitialCategory && initialCategory
+      ? [initialCategory, ...activeCategories]
+      : activeCategories;
+  const isEditMode = mode === "edit";
+
+  const isSubmitDisabled =
+    isSubmitting ||
+    query.isPending ||
+    options.length === 0 ||
+    (isEditMode && !isDirty);
   async function submit(values: ValidatedTransaction) {
     Keyboard.dismiss();
-    if (!options.some((item) => item.id === values.categoryId && item.type === values.type)) {
+    if (
+      !options.some(
+        (item) => item.id === values.categoryId && item.type === values.type,
+      )
+    ) {
       setError("categoryId", {
         type: "validate",
         message: "Select an available category.",
@@ -89,13 +112,20 @@ export function TransactionForm({
     try {
       await onSubmit(values);
     } catch (error) {
-      setError("root.server", { type: "server", message: saveErrorMessage(error) });
+      setError("root.server", {
+        type: "server",
+        message: saveErrorMessage(error),
+      });
     }
   }
 
   async function pressSave() {
-    if (submitting.current || isSubmitting || !options.length) return;
+    if (submitting.current || isSubmitDisabled) {
+      return;
+    }
+
     submitting.current = true;
+
     try {
       await handleSubmit(submit)();
     } finally {
@@ -172,8 +202,10 @@ export function TransactionForm({
                 value={field.value}
                 onChange={field.onChange}
                 disabled={isSubmitting}
-                error={fieldState.error?.message ??
-                  (query.isError ? "Could not refresh categories." : undefined)}
+                error={
+                  fieldState.error?.message ??
+                  (query.isError ? "Could not refresh categories." : undefined)
+                }
               />
             )}
           />
@@ -210,8 +242,8 @@ export function TransactionForm({
           fullWidth
           size="lg"
           loading={isSubmitting}
-          loadingText="Saving..."
-          disabled={isSubmitting || !options.length}
+          loadingText={isEditMode ? "Updating..." : "Saving..."}
+          disabled={isSubmitDisabled}
           onPress={() => void pressSave()}
         >
           {submitLabel ?? (type === "INCOME" ? "Save Income" : "Save Expense")}

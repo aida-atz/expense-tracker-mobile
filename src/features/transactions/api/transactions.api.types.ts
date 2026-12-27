@@ -75,4 +75,17 @@ export type TransactionResponse = {
   };
 };
 export type CreateTransactionResponse = TransactionResponse;
+export type UpdateTransactionRequest = {
+  amount?: number;
+  categoryId?: string;
+  description?: string;
+};
 
+export type UpdateTransactionResponse = TransactionResponse;
+export type DeleteTransactionResponse = {
+  status: "success";
+
+  data: {
+    transaction: Pick<TransactionDTO, "id">;
+  };
+};

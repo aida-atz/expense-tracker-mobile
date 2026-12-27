@@ -103,5 +103,30 @@ export function createTransactionDetailsStyles(theme: Theme) {
 
       gap: spacing[4],
     },
+    actions: {
+      gap: spacing[3],
+    },
+
+    deleteSummary: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: spacing[3],
+      padding: spacing[4],
+      borderRadius: radius.md,
+      backgroundColor: colors.surface.subtle,
+    },
+
+    deleteSummaryTitle: {
+      ...typography.label,
+      color: colors.text.primary,
+      flex: 1,
+    },
+
+    deleteSummaryAmount: {
+      ...typography.label,
+      fontVariant: ["tabular-nums"],
+      flexShrink: 1,
+    },
   });
 }

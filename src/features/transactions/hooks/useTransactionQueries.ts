@@ -1,6 +1,8 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 
 import { transactionsService } from "../services";
+
+import type { GetTransactionsParams } from "../api";
 
 import {
   transactionKeys,
@@ -9,6 +11,25 @@ import {
 
 const DEFAULT_PAGE_SIZE = 20;
 
+export function useTransactions(params: GetTransactionsParams = {}) {
+  return useQuery({
+    queryKey: transactionKeys.list(params),
+
+    queryFn: ({ signal }) =>
+      transactionsService.getTransactions(params, signal),
+  });
+}
+
+export function useTransaction(id: string) {
+  return useQuery({
+    queryKey: transactionKeys.detail(id),
+
+    queryFn: ({ signal }) => transactionsService.getTransaction(id, signal),
+
+    enabled: Boolean(id),
+  });
+}
+
 export function useInfiniteTransactions(
   params: InfiniteTransactionsParams = {},
 ) {
@@ -16,7 +37,9 @@ export function useInfiniteTransactions(
     ...params,
 
     limit: params.limit ?? DEFAULT_PAGE_SIZE,
+
     sortBy: params.sortBy ?? "createdAt",
+
     sortOrder: params.sortOrder ?? "desc",
   };
 
@@ -36,5 +59,15 @@ export function useInfiniteTransactions(
 
     getNextPageParam: ({ pagination }) =>
       pagination.hasNextPage ? pagination.page + 1 : undefined,
+  });
+}
+
+export function useMonthlyReport(year: number, enabled = true) {
+  return useQuery({
+    queryKey: transactionKeys.monthlyReport(year),
+
+    queryFn: ({ signal }) => transactionsService.getMonthlyReport(year, signal),
+
+    enabled,
   });
 }

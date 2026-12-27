@@ -3,10 +3,13 @@ import { apiClient } from "@/shared/api";
 import type {
   CreateTransactionRequest,
   CreateTransactionResponse,
+  DeleteTransactionResponse,
   GetTransactionsParams,
   MonthlyReportResponse,
   TransactionResponse,
   TransactionsResponse,
+  UpdateTransactionRequest,
+  UpdateTransactionResponse,
 } from "./transactions.api.types";
 
 export const transactionsApi = {
@@ -57,6 +60,24 @@ export const transactionsApi = {
     const response = await apiClient.post<CreateTransactionResponse>(
       "/transactions",
       body,
+    );
+
+    return response.data;
+  },
+  async updateTransaction(
+    id: string,
+    body: UpdateTransactionRequest,
+  ): Promise<UpdateTransactionResponse> {
+    const response = await apiClient.patch<UpdateTransactionResponse>(
+      `/transactions/${encodeURIComponent(id)}`,
+      body,
+    );
+
+    return response.data;
+  },
+  async deleteTransaction(id: string): Promise<DeleteTransactionResponse> {
+    const response = await apiClient.delete<DeleteTransactionResponse>(
+      `/transactions/${encodeURIComponent(id)}`,
     );
 
     return response.data;

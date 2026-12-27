@@ -1,6 +1,8 @@
 import {
   AppBadge,
+  AppButton,
   AppCard,
+  AppConfirmDialog,
   AppEmptyState,
   AppIcon,
   AppIconButton,
@@ -9,16 +11,18 @@ import {
   AppText,
 } from "@/components/ui";
 import { useTheme } from "@/shared/theme";
+import { useToast } from "@/shared/toast";
 import { formatCurrency } from "@/shared/utils";
 import { useRouter } from "expo-router";
+import Pencil from "lucide-react-native/icons/pencil";
+import Trash2 from "lucide-react-native/icons/trash-2";
 import X from "lucide-react-native/icons/x";
-import { useMemo } from "react";
+import { useMemo, useRef, useState } from "react";
 import { View } from "react-native";
 import type { TransactionDTO } from "../api";
-import { useTransaction } from "../hooks";
+import { useDeleteTransaction, useTransaction } from "../hooks";
 import { getCategoryAppearance } from "../utils/getCategoryAppearance";
 import { createTransactionDetailsStyles } from "./TransactionDetailsScreen.styles";
-
 type TransactionDetailsScreenProps = {
   transactionId: string;
 };
@@ -39,11 +43,8 @@ export function TransactionDetailsScreen({
   transactionId,
 }: TransactionDetailsScreenProps) {
   const router = useRouter();
-
   const { theme } = useTheme();
-
   const styles = useMemo(() => createTransactionDetailsStyles(theme), [theme]);
-
   const {
     data: transaction,
     isPending,
@@ -51,7 +52,18 @@ export function TransactionDetailsScreen({
     isFetching,
     refetch,
   } = useTransaction(transactionId);
+  const { showToast } = useToast();
 
+  const [isDeleteDialogVisible, setIsDeleteDialogVisible] = useState(false);
+
+  const deleteLock = useRef(false);
+
+  const {
+    mutateAsync: deleteTransaction,
+    isPending: isDeleting,
+    isError: isDeleteError,
+    reset: resetDelete,
+  } = useDeleteTransaction();
   function handleClose() {
     if (router.canGoBack()) {
       router.back();
@@ -61,7 +73,55 @@ export function TransactionDetailsScreen({
 
     router.replace("/transactions");
   }
+  function handleEdit() {
+    router.push({
+      pathname: "/transactions/[id]/edit",
 
+      params: {
+        id: transactionId,
+      },
+    });
+  }
+  function handleOpenDeleteDialog() {
+    resetDelete();
+
+    setIsDeleteDialogVisible(true);
+  }
+  function handleCancelDelete() {
+    if (deleteLock.current || isDeleting) {
+      return;
+    }
+
+    setIsDeleteDialogVisible(false);
+
+    resetDelete();
+  }
+  async function handleDelete() {
+    if (!transaction || deleteLock.current || isDeleting) {
+      return;
+    }
+
+    deleteLock.current = true;
+
+    try {
+      await deleteTransaction(transaction.id);
+    } catch {
+      // React Query exposes the error through isDeleteError.
+      return;
+    } finally {
+      deleteLock.current = false;
+    }
+
+    setIsDeleteDialogVisible(false);
+
+    handleClose();
+
+    showToast({
+      variant: "success",
+      title: "Transaction deleted",
+      message: "Your transaction has been removed.",
+    });
+  }
   return (
     <AppScreen
       scrollable
@@ -113,11 +173,78 @@ export function TransactionDetailsScreen({
           }}
         />
       ) : transaction ? (
-        <TransactionDetailsContent transaction={transaction} />
+        <>
+          <TransactionDetailsContent transaction={transaction} />
+
+          <View style={styles.actions}>
+            <AppButton
+              fullWidth
+              size="lg"
+              disabled={isDeleting}
+              onPress={handleEdit}
+              leftIcon={({ color, size }) => (
+                <AppIcon icon={Pencil} size={size} colorOverride={color} />
+              )}
+            >
+              Edit Transaction
+            </AppButton>
+
+            <AppButton
+              fullWidth
+              size="lg"
+              variant="ghost"
+              disabled={isDeleting}
+              onPress={handleOpenDeleteDialog}
+              leftIcon={({ size }) => (
+                <AppIcon icon={Trash2} size={size} color="error" />
+              )}
+            >
+              <AppText variant="label" color="error">
+                Delete Transaction
+              </AppText>
+            </AppButton>
+          </View>
+        </>
       ) : null}
 
       {isError && transaction && (
         <AppText color="error">Could not refresh transaction details.</AppText>
+      )}
+      {transaction && (
+        <AppConfirmDialog
+          visible={isDeleteDialogVisible}
+          variant="destructive"
+          icon={Trash2}
+          title="Delete transaction?"
+          description="Are you sure you want to delete this transaction? This action cannot be undone."
+          confirmLabel="Delete"
+          cancelLabel="Cancel"
+          loading={isDeleting}
+          loadingText="Deleting..."
+          error={
+            isDeleteError
+              ? "Could not confirm deletion. Check your transactions before retrying."
+              : undefined
+          }
+          onConfirm={() => void handleDelete()}
+          onCancel={handleCancelDelete}
+        >
+          <View style={styles.deleteSummary}>
+            <AppText style={styles.deleteSummaryTitle} numberOfLines={1}>
+              {transaction.description?.trim() || transaction.category.name}
+            </AppText>
+
+            <AppText
+              style={styles.deleteSummaryAmount}
+              color={
+                transaction.category.type === "INCOME" ? "income" : "expense"
+              }
+            >
+              {transaction.category.type === "INCOME" ? "+" : "\u2212"}{" "}
+              {formatCurrency(transaction.amount)}
+            </AppText>
+          </View>
+        </AppConfirmDialog>
       )}
     </AppScreen>
   );

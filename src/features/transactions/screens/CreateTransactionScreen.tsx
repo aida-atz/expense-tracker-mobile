@@ -2,7 +2,7 @@ import { AppScreen, AppText } from "@/components/ui";
 import { useToast } from "@/shared/toast";
 import { useRouter } from "expo-router";
 import { TransactionForm } from "../components/TransactionForm";
-import { useCreateTransaction } from "../hooks/useCreateTransaction";
+import { useCreateTransaction } from "../hooks";
 import type { ValidatedTransaction } from "../schemas/transaction.schema";
 export function CreateTransactionScreen() {
   const router = useRouter();
