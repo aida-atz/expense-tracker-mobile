@@ -20,8 +20,7 @@ export function createAppChipStyles(theme: Theme) {
     },
 
     selected: {
-      backgroundColor:
-        theme.mode === "dark" ? theme.colors.brand.accent : "#183E32",
+      backgroundColor: theme.colors.action.selected,
     },
 
     label: {
@@ -33,7 +32,7 @@ export function createAppChipStyles(theme: Theme) {
     },
 
     selectedLabel: {
-      color: theme.colors.action.onPrimary,
+      color: theme.colors.action.onSelected,
     },
 
     pressed: {

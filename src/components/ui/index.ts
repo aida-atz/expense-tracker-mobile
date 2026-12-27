@@ -31,6 +31,8 @@ export type {
   CardVariant,
   SpacingKey,
 } from "./AppCard";
+export { AppChip } from "./AppChip";
+export type { AppChipProps } from "./AppChip";
 export { AppDivider } from "./AppDivider";
 export type {
   AppDividerProps,
@@ -72,6 +74,12 @@ export type {
   ScreenSpacing,
 } from "./AppScreen";
 export { AppSearchInput } from "./AppSearchInput";
+export type { AppSearchInputProps } from "./AppSearchInput";
+export { AppSegmentedControl } from "./AppSegmentedControl";
+export type {
+  AppSegmentedControlProps,
+  SegmentedControlOption,
+} from "./AppSegmentedControl";
 export { AppSkeleton } from "./AppSkeleton";
 export type {
   AppSkeletonProps,
@@ -82,6 +90,3 @@ export { AppSwitch } from "./AppSwitch";
 export type { AppSwitchProps, SwitchSize, SwitchVariant } from "./AppSwitch";
 export { AppText } from "./AppText";
 export type { AppTextProps, TextColor } from "./AppText";
-export type { AppSearchInputProps } from "./AppSearchInput";
-export { AppChip } from "./AppChip";
-export type { AppChipProps } from "./AppChip";

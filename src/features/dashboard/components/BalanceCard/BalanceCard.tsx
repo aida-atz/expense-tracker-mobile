@@ -1,9 +1,12 @@
-import { AppIcon, AppText } from "@/components/ui";
-import { formatCurrency } from "@/shared/utils";
+import { useMemo } from "react";
+import { View } from "react-native";
 import ArrowDownLeft from "lucide-react-native/icons/arrow-down-left";
 import ArrowUpRight from "lucide-react-native/icons/arrow-up-right";
-import { View } from "react-native";
-import { balanceCardColors, styles } from "./BalanceCard.styles";
+
+import { AppIcon, AppText } from "@/components/ui";
+import { useTheme } from "@/shared/theme";
+import { formatCurrency } from "@/shared/utils";
+import { createBalanceCardStyles } from "./BalanceCard.styles";
 import type { BalanceCardProps } from "./BalanceCard.types";
 
 export function BalanceCard({
@@ -12,10 +15,13 @@ export function BalanceCard({
   totalExpense,
   testID,
 }: BalanceCardProps) {
+  const { theme } = useTheme();
+  const styles = useMemo(() => createBalanceCardStyles(theme), [theme]);
+  const iconColor = theme.colors.financialCard.accent;
+
   return (
     <View style={styles.container} testID={testID}>
       <View pointerEvents="none" style={styles.topDecoration} />
-
       <View pointerEvents="none" style={styles.bottomDecoration} />
 
       <View style={styles.header}>
@@ -37,15 +43,9 @@ export function BalanceCard({
       <View style={styles.summary}>
         <View style={styles.summaryItem}>
           <View style={styles.summaryLabelContainer}>
-            <AppIcon
-              icon={ArrowDownLeft}
-              size={14}
-              colorOverride={balanceCardColors.accent}
-            />
-
+            <AppIcon icon={ArrowDownLeft} size={14} colorOverride={iconColor} />
             <AppText style={styles.summaryLabel}>Income</AppText>
           </View>
-
           <AppText
             variant="h2"
             style={styles.summaryAmount}
@@ -59,15 +59,9 @@ export function BalanceCard({
 
         <View style={styles.summaryItem}>
           <View style={styles.summaryLabelContainer}>
-            <AppIcon
-              icon={ArrowUpRight}
-              size={14}
-              colorOverride={balanceCardColors.accent}
-            />
-
+            <AppIcon icon={ArrowUpRight} size={14} colorOverride={iconColor} />
             <AppText style={styles.summaryLabel}>Expenses</AppText>
           </View>
-
           <AppText
             variant="h2"
             style={styles.summaryAmount}

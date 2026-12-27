@@ -1,14 +1,12 @@
+import { useMemo } from "react";
 import { View } from "react-native";
 
 import { AppText } from "@/components/ui";
-
+import { useTheme } from "@/shared/theme";
 import { formatCurrency } from "@/shared/utils";
-
 import { getMonthlyComparison } from "../../utils/getMonthlyComparison";
-
 import type { MonthlySummaryCardProps } from "./MonthlySummaryCard.types";
-
-import { styles } from "./MonthlySummaryCard.styles";
+import { createMonthlySummaryCardStyles } from "./MonthlySummaryCard.styles";
 
 const monthFormatter = new Intl.DateTimeFormat("en-GB", {
   month: "long",
@@ -22,6 +20,8 @@ export function MonthlySummaryCard({
   amount,
   previousAmount,
 }: MonthlySummaryCardProps) {
+  const { theme } = useTheme();
+  const styles = useMemo(() => createMonthlySummaryCardStyles(theme), [theme]);
   const isIncome = type === "INCOME";
   const summaryLabel = isIncome ? "TOTAL INCOME" : "TOTAL EXPENSES";
   const monthLabel = monthFormatter
@@ -32,7 +32,6 @@ export function MonthlySummaryCard({
 
   function getComparisonText() {
     const { direction, percentage } = comparison;
-
     const verb = isIncome ? "earned" : "spent";
 
     switch (direction) {
@@ -44,10 +43,8 @@ export function MonthlySummaryCard({
 
         const formattedPercentage =
           percentage < 0.1 ? "<0.1" : percentage.toFixed(1);
-
         const change = direction === "increase" ? "more" : "less";
-
-        const arrow = direction === "increase" ? "↗" : "↘";
+        const arrow = direction === "increase" ? "\u2197" : "\u2198";
 
         return `You ${verb} ${formattedPercentage}% ${change} than last month ${arrow}`;
       }
@@ -69,7 +66,7 @@ export function MonthlySummaryCard({
   return (
     <View style={styles.container}>
       <AppText style={styles.label}>
-        {monthLabel} · {summaryLabel}
+        {monthLabel}{" \u00B7 "}{summaryLabel}
       </AppText>
 
       <AppText style={styles.amount} numberOfLines={1} adjustsFontSizeToFit>

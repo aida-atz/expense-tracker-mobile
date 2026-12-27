@@ -27,14 +27,13 @@ export const darkColors = {
   action: {
     primary: colors.lime[400],
     onPrimary: colors.navy[900],
-
     secondary: colors.neutral[700],
     onSecondary: colors.white,
-
+    selected: colors.lime[400],
+    onSelected: colors.navy[900],
     destructive: colors.red[600],
     onDestructive: colors.white,
-
-    disabled: colors.neutral[800],
+    disabled: colors.neutral[700],
     onDisabled: colors.neutral[500],
   },
 
@@ -107,5 +106,23 @@ export const darkColors = {
     thumbSuccess: colors.navy[900],
     trackDisabled: colors.neutral[800],
     thumbDisabled: colors.neutral[500],
+  },
+  financialCard: {
+    background: colors.forest[900],
+    foreground: colors.white,
+    accent: colors.mint[300],
+    highlight: colors.mint[100],
+  },
+
+  category: {
+    shopping: {
+      background: colors.lavender[900],
+      foreground: colors.lavender[300],
+    },
+
+    food: {
+      background: colors.sand[900],
+      foreground: colors.sand[300],
+    },
   },
 } as const satisfies SemanticColors;

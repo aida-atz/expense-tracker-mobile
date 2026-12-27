@@ -21,14 +21,13 @@ export function getCategoryAppearance(
   theme: Theme,
 ): CategoryAppearance {
   const { colors } = theme;
-  const isDark = theme.mode === "dark";
 
   switch (name.trim().toLowerCase()) {
     case "shopping":
       return {
         icon: ShoppingBag,
-        backgroundColor: isDark ? "#393150" : "#EDE8FA",
-        iconColor: isDark ? "#D5C6FF" : "#7654B5",
+        backgroundColor: colors.category.shopping.background,
+        iconColor: colors.category.shopping.foreground,
       };
 
     case "transportation":
@@ -41,8 +40,8 @@ export function getCategoryAppearance(
     case "food":
       return {
         icon: Coffee,
-        backgroundColor: isDark ? "#483821" : "#FFF2DA",
-        iconColor: isDark ? "#FFD28B" : "#99600B",
+        backgroundColor: colors.category.food.background,
+        iconColor: colors.category.food.foreground,
       };
 
     case "rent":

@@ -26,6 +26,8 @@ export const lightColors = {
     onPrimary: colors.white,
     secondary: colors.lime[400],
     onSecondary: colors.navy[900],
+    selected: colors.forest[900],
+    onSelected: colors.white,
     destructive: colors.red[600],
     onDestructive: colors.white,
     disabled: colors.neutral[200],
@@ -79,6 +81,23 @@ export const lightColors = {
     series6: colors.green[600],
     grid: colors.neutral[200],
     axis: colors.neutral[500],
+  },
+  financialCard: {
+    background: colors.forest[900],
+    foreground: colors.white,
+    accent: colors.mint[300],
+    highlight: colors.mint[100],
+  },
+
+  category: {
+    shopping: {
+      background: colors.lavender[100],
+      foreground: colors.lavender[700],
+    },
+    food: {
+      background: colors.sand[100],
+      foreground: colors.sand[700],
+    },
   },
   skeleton: {
     background: colors.neutral[200],
