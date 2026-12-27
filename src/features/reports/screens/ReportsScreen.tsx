@@ -1,4 +1,4 @@
-import { AppScreen, AppText } from "@/shared/components";
+import { AppScreen, AppText } from "@/components/ui";
 
 export function ReportsScreen() {
   return (

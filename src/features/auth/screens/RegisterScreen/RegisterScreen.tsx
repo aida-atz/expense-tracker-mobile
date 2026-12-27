@@ -1,4 +1,4 @@
-import { AppScreen, AppText } from "@/shared/components";
+import { AppScreen, AppText } from "@/components/ui";
 import { useTheme } from "@/shared/theme";
 import { useRouter } from "expo-router";
 import { useMemo, useState } from "react";

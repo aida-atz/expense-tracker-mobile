@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 
-import { AppButton, AppScreen, AppText } from "@/shared/components";
+import { AppButton, AppScreen, AppText } from "@/components/ui";
 
 export function CreateTransactionScreen() {
   const router = useRouter();

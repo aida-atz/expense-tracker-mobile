@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { AppButton, AppScreen, AppText } from "@/shared/components";
+import { AppButton, AppScreen, AppText } from "@/components/ui";
 
 import { useAuth } from "@/features/auth/hooks/useAuth";
 

@@ -1,6 +1,6 @@
 import { View } from "react-native";
 
-import { AppCard, AppSkeleton } from "@/shared/components";
+import { AppCard, AppSkeleton } from "@/components/ui";
 
 import { useTheme } from "@/shared/theme";
 

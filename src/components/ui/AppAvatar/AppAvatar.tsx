@@ -1,25 +1,17 @@
-import { useMemo, useState } from "react";
-
-import {
-  Image,
-  View,
-} from "react-native";
-
-import { User } from "lucide-react-native";
-
 import { useTheme } from "@/shared/theme";
 import { getInitials } from "@/shared/utils/getInitials";
-
-import { AppText } from "../AppText";
+import User from "lucide-react-native/icons/user";
+import { useMemo, useState } from "react";
+import { Image, View } from "react-native";
 import { AppIcon } from "../AppIcon";
-
+import { AppText } from "../AppText";
 import type { AppAvatarProps } from "./AppAvatar.types";
 
 import {
   createAvatarStyles,
   getAvatarSizes,
-  getAvatarVariants,
   getAvatarStatusColors,
+  getAvatarVariants,
 } from "./AppAvatar.styles";
 
 export function AppAvatar({
@@ -36,31 +28,20 @@ export function AppAvatar({
 }: AppAvatarProps) {
   const { theme } = useTheme();
 
-  const styles = useMemo(
-    () => createAvatarStyles(theme),
-    [theme]
-  );
+  const styles = useMemo(() => createAvatarStyles(theme), [theme]);
 
-  const sizeConfig =
-    getAvatarSizes(theme)[size];
+  const sizeConfig = getAvatarSizes(theme)[size];
 
-  const variantConfig =
-    getAvatarVariants(theme)[variant];
+  const variantConfig = getAvatarVariants(theme)[variant];
 
-  const statusColors =
-    getAvatarStatusColors(theme);
+  const statusColors = getAvatarStatusColors(theme);
 
   const initials = getInitials(name);
 
   const borderRadius =
-    shape === "circle"
-      ? theme.radius.full
-      : sizeConfig.borderRadius;
+    shape === "circle" ? theme.radius.full : sizeConfig.borderRadius;
 
-  const imageKey =
-    source
-      ? JSON.stringify(source)
-      : "no-image";
+  const imageKey = source ? JSON.stringify(source) : "no-image";
 
   return (
     <View
@@ -69,9 +50,7 @@ export function AppAvatar({
       accessibilityRole="image"
       accessibilityLabel={
         accessibilityLabel ??
-        [name || "User avatar", status]
-          .filter(Boolean)
-          .join(", ")
+        [name || "User avatar", status].filter(Boolean).join(", ")
       }
       style={[
         styles.container,
@@ -87,8 +66,7 @@ export function AppAvatar({
           styles.content,
           {
             borderRadius,
-            backgroundColor:
-              variantConfig.backgroundColor,
+            backgroundColor: variantConfig.backgroundColor,
           },
         ]}
       >
@@ -97,8 +75,7 @@ export function AppAvatar({
             style={[
               styles.initials,
               {
-                color:
-                  variantConfig.foregroundColor,
+                color: variantConfig.foregroundColor,
                 fontSize: sizeConfig.fontSize,
                 lineHeight: sizeConfig.lineHeight,
               },
@@ -110,18 +87,11 @@ export function AppAvatar({
           <AppIcon
             icon={fallbackIcon}
             size={sizeConfig.iconSize}
-            colorOverride={
-              variantConfig.foregroundColor
-            }
+            colorOverride={variantConfig.foregroundColor}
           />
         )}
 
-        {source && (
-          <AvatarImage
-            key={imageKey}
-            source={source}
-          />
-        )}
+        {source && <AvatarImage key={imageKey} source={source} />}
       </View>
 
       {status && (

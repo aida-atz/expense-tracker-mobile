@@ -1,6 +1,6 @@
 import type { Theme } from "@/shared/theme";
+import type { ShadowVariant } from "@/shared/theme/tokens/shadows";
 import { StyleSheet } from "react-native";
-import type { ShadowVariant } from "../../theme/tokens/shadows";
 import type { CardPadding } from "./AppCard.types";
 import { CardVariant } from "./AppCard.types";
 export function getCardPadding(theme: Theme) {

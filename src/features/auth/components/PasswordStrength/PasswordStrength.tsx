@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { View } from "react-native";
 
-import { AppText } from "@/shared/components";
+import { AppText } from "@/components/ui";
 import { useTheme } from "@/shared/theme";
 
 import { getPasswordStrength } from "../../utils/getPasswordStrength";

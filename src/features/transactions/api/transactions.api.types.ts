@@ -1,0 +1,50 @@
+export type TransactionType =
+  | "INCOME"
+  | "EXPENSE";
+
+export type TransactionCategoryDTO = {
+  id: string;
+  name: string;
+  type: TransactionType;
+};
+
+export type TransactionDTO = {
+  id: string;
+  amount: string;
+  description: string | null;
+  categoryId: string;
+  userId: string;
+  createdAt: string;
+  category: TransactionCategoryDTO;
+};
+
+export type TransactionPagination = {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
+};
+
+export type TransactionListData = {
+  transactions: TransactionDTO[];
+  pagination: TransactionPagination;
+};
+
+export type TransactionsResponse = {
+  status: "success";
+  data: TransactionListData;
+};
+
+export type GetTransactionsParams = {
+  page?: number;
+  limit?: number;
+  type?: TransactionType;
+  categoryId?: string;
+  startDate?: string;
+  endDate?: string;
+  search?: string;
+  sortBy?: "createdAt" | "amount";
+  sortOrder?: "asc" | "desc";
+};

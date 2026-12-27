@@ -64,13 +64,12 @@ function AppContent() {
           },
         }}
       >
-        <Stack.Screen name="index" />
-
-        <Stack.Protected guard={!isAuthenticated} redirectTo="/">
+        <Stack.Protected guard={!isAuthenticated}>
+          <Stack.Screen name="index" />
           <Stack.Screen name="(auth)" />
         </Stack.Protected>
 
-        <Stack.Protected guard={isAuthenticated} redirectTo="/">
+        <Stack.Protected guard={isAuthenticated}>
           <Stack.Screen name="(main)" />
         </Stack.Protected>
       </Stack>

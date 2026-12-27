@@ -11,7 +11,7 @@ import {
 
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { X } from "lucide-react-native";
+import X from "lucide-react-native/icons/x";
 
 import { useTheme } from "@/shared/theme";
 

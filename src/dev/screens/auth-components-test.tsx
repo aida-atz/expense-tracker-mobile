@@ -6,7 +6,7 @@ import {
   AppDivider,
   AppScreen,
   AppText,
-} from "@/shared/components";
+} from "@/components/ui";
 
 import {
   AuthFooter,

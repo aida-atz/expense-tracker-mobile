@@ -4,7 +4,7 @@ import { Pressable, View } from "react-native";
 
 import { useTheme } from "@/shared/theme";
 
-import { AppText } from "@/shared/components";
+import { AppText } from "@/components/ui";
 
 import type { AuthFooterProps } from "./AuthFooter.types";
 

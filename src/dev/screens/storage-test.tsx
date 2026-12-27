@@ -1,28 +1,18 @@
 import { useState } from "react";
 import { Platform } from "react-native";
 
-import {
-  AppScreen,
-  AppText,
-  AppButton,
-  AppCard,
-} from "@/shared/components";
+import { AppButton, AppCard, AppScreen, AppText } from "@/components/ui";
 
-import {
-  getAccessToken,
-  clearAccessToken,
-} from "@/shared/api";
+import { clearAccessToken, getAccessToken } from "@/shared/api";
 
-import { authStorage } from "@/features/auth/storage";
 import { authService } from "@/features/auth/services";
+import { authStorage } from "@/features/auth/storage";
 
 export default function StorageTestScreen() {
   const [result, setResult] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function runTest(
-    action: () => Promise<void>
-  ) {
+  async function runTest(action: () => Promise<void>) {
     setLoading(true);
 
     try {
@@ -41,14 +31,12 @@ export default function StorageTestScreen() {
       JSON.stringify(
         {
           platform: Platform.OS,
-          hasMemoryToken: Boolean(
-            getAccessToken()
-          ),
+          hasMemoryToken: Boolean(getAccessToken()),
           hasStoredToken: Boolean(storedToken),
         },
         null,
-        2
-      )
+        2,
+      ),
     );
   }
 
@@ -71,23 +59,12 @@ export default function StorageTestScreen() {
   }
 
   return (
-    <AppScreen
-      scrollable
-      padding="lg"
-      gap={4}
-    >
-      <AppText variant="h1">
-        Secure Storage Test
-      </AppText>
+    <AppScreen scrollable padding="lg" gap={4}>
+      <AppText variant="h1">Secure Storage Test</AppText>
 
-      <AppText color="secondary">
-        Platform: {Platform.OS}
-      </AppText>
+      <AppText color="secondary">Platform: {Platform.OS}</AppText>
 
-      <AppButton
-        disabled={loading}
-        onPress={() => runTest(inspectStorage)}
-      >
+      <AppButton disabled={loading} onPress={() => runTest(inspectStorage)}>
         Inspect Storage
       </AppButton>
 
@@ -116,9 +93,7 @@ export default function StorageTestScreen() {
       </AppButton>
 
       <AppCard>
-        <AppText variant="h3">
-          Result
-        </AppText>
+        <AppText variant="h3">Result</AppText>
 
         <AppText selectable color="secondary">
           {result || "No operation executed"}

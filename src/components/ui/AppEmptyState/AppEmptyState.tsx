@@ -1,26 +1,23 @@
+import { useTheme } from "@/shared/theme";
+import type { LucideIcon } from "lucide-react-native";
+import AlertCircle from "lucide-react-native/icons/circle-alert";
+import CheckCircle from "lucide-react-native/icons/circle-check";
+import Inbox from "lucide-react-native/icons/inbox";
+import Search from "lucide-react-native/icons/search";
 import { useMemo } from "react";
 import { View } from "react-native";
-
-import { AlertCircle, CheckCircle, Inbox, Search } from "lucide-react-native";
-
-import type { LucideIcon } from "lucide-react-native";
-
-import { useTheme } from "@/shared/theme";
-
 import { AppButton } from "../AppButton";
 import { AppIcon } from "../AppIcon";
 import { AppText } from "../AppText";
-
-import type {
-  AppEmptyStateProps,
-  EmptyStateVariant,
-} from "./AppEmptyState.types";
-
 import {
   createEmptyStateStyles,
   getEmptyStateSizes,
   getEmptyStateVariants,
 } from "./AppEmptyState.styles";
+import type {
+  AppEmptyStateProps,
+  EmptyStateVariant,
+} from "./AppEmptyState.types";
 
 const defaultIcons = {
   default: Inbox,

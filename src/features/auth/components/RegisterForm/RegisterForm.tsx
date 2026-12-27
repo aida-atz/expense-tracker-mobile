@@ -1,7 +1,10 @@
-import { AppButton, AppIcon, AppInput, AppText } from "@/shared/components";
+import { AppButton, AppIcon, AppInput, AppText } from "@/components/ui";
 import { useTheme } from "@/shared/theme";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, ArrowRight, Mail, User } from "lucide-react-native";
+import AlertCircle from "lucide-react-native/icons/circle-alert";
+import ArrowRight from "lucide-react-native/icons/arrow-right";
+import Mail from "lucide-react-native/icons/mail";
+import User from "lucide-react-native/icons/user";
 import { useMemo } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { Keyboard, View } from "react-native";

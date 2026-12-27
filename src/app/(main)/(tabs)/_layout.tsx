@@ -1,56 +1,52 @@
-import { Tabs } from "expo-router";
+import { StyleSheet } from "react-native";
 
-import {
-  ArrowLeftRight,
-  ChartNoAxesCombined,
-  House,
-  UserRound,
-} from "lucide-react-native";
+import { TabList, Tabs, TabSlot, TabTrigger } from "expo-router/ui";
 
+import { BottomTabBar } from "@/components/navigation";
+
+import { useTheme } from "@/shared/theme";
+export const unstable_settings = {
+  anchor: "dashboard",
+};
 export default function TabsLayout() {
+  const { theme } = useTheme();
+
   return (
     <Tabs
-      screenOptions={{
-        headerShown: false,
-      }}
+      style={[
+        styles.container,
+        {
+          backgroundColor: theme.colors.surface.background,
+        },
+      ]}
     >
-      <Tabs.Screen
-        name="dashboard"
-        options={{
-          title: "Home",
-          tabBarIcon: ({ color, size }) => <House color={color} size={size} />,
-        }}
-      />
+      <TabSlot style={styles.content} />
 
-      <Tabs.Screen
-        name="transactions"
-        options={{
-          title: "Transactions",
-          tabBarIcon: ({ color, size }) => (
-            <ArrowLeftRight color={color} size={size} />
-          ),
-        }}
-      />
+      <BottomTabBar />
 
-      <Tabs.Screen
-        name="reports"
-        options={{
-          title: "Reports",
-          tabBarIcon: ({ color, size }) => (
-            <ChartNoAxesCombined color={color} size={size} />
-          ),
-        }}
-      />
+      <TabList style={styles.hiddenTabList}>
+        <TabTrigger name="dashboard" href="/dashboard" />
 
-      <Tabs.Screen
-        name="profile"
-        options={{
-          title: "Profile",
-          tabBarIcon: ({ color, size }) => (
-            <UserRound color={color} size={size} />
-          ),
-        }}
-      />
+        <TabTrigger name="transactions" href="/transactions" />
+
+        <TabTrigger name="reports" href="/reports" />
+
+        <TabTrigger name="profile" href="/profile" />
+      </TabList>
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+
+  content: {
+    flex: 1,
+  },
+
+  hiddenTabList: {
+    display: "none",
+  },
+});

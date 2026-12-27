@@ -1,8 +1,11 @@
 import { useState } from "react";
 
-import { Eye, EyeOff, Lock } from "lucide-react-native";
+import Eye from "lucide-react-native/icons/eye";
 
-import { AppIcon, AppIconButton, AppInput } from "@/shared/components";
+import EyeOff from "lucide-react-native/icons/eye-off";
+
+import { AppIcon, AppIconButton, AppInput } from "@/components/ui";
+import Lock from "lucide-react-native/icons/lock";
 
 import type { PasswordInputProps } from "./PasswordInput.types";
 

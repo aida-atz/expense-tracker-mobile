@@ -1,6 +1,6 @@
 import { useAuth } from "@/features/auth/hooks/useAuth";
 
-import { AppButton, AppCard, AppScreen, AppText } from "@/shared/components";
+import { AppButton, AppCard, AppScreen, AppText } from "@/components/ui";
 
 export default function AuthContextTestScreen() {
   const { user, isAuthenticated, isInitializing, logout } = useAuth();

@@ -5,9 +5,12 @@ import { Controller, useForm } from "react-hook-form";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { AlertCircle, ArrowRight, Mail } from "lucide-react-native";
+import AlertCircle from "lucide-react-native/icons/circle-alert";
 
-import { AppButton, AppIcon, AppInput, AppText } from "@/shared/components";
+import ArrowRight from "lucide-react-native/icons/arrow-right";
+
+import { AppButton, AppIcon, AppInput, AppText } from "@/components/ui";
+import Mail from "lucide-react-native/icons/mail";
 
 import { useTheme } from "@/shared/theme";
 

@@ -1,4 +1,4 @@
-import type { AppInputProps } from "@/shared/components";
+import type { AppInputProps } from "@/components/ui";
 
 export type PasswordInputProps = Omit<
   AppInputProps,

@@ -1,11 +1,11 @@
 import { useMemo } from "react";
 import { View } from "react-native";
 
-import { Wallet } from "lucide-react-native";
+import Wallet from "lucide-react-native/icons/wallet";
 
 import { useTheme } from "@/shared/theme";
 
-import { AppIcon, AppText } from "@/shared/components";
+import { AppIcon, AppText } from "@/components/ui";
 
 import type { AuthHeaderProps } from "./AuthHeader.types";
 

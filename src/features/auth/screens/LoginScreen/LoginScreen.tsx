@@ -1,4 +1,4 @@
-import { AppScreen, AppText } from "@/shared/components";
+import { AppScreen, AppText } from "@/components/ui";
 import { useTheme } from "@/shared/theme";
 import { useRouter } from "expo-router";
 import { useMemo, useState } from "react";
@@ -15,7 +15,7 @@ export function LoginScreen() {
 
   const styles = useMemo(() => createLoginScreenStyles(theme), [theme]);
 
-  const [loading, setLoading] = useState(false);
+  const loading = isInitializing || isAuthBusy;
 
   const [error, setError] = useState<string>();
 
