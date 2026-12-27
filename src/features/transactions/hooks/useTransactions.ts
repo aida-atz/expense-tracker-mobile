@@ -4,14 +4,7 @@ import { transactionsService } from "../services";
 
 import type { GetTransactionsParams } from "../api";
 
-export const transactionKeys = {
-  all: ["transactions"] as const,
-
-  lists: () => ["transactions", "list"] as const,
-
-  list: (params: GetTransactionsParams) =>
-    ["transactions", "list", params] as const,
-};
+import { transactionKeys } from "./transactionKeys";
 
 export function useTransactions(params: GetTransactionsParams = {}) {
   return useQuery({

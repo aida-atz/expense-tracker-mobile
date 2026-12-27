@@ -1,4 +1,4 @@
-import TransactionsScreen from "@/features/transactions/TransactionsScreen";
+import { TransactionsScreen } from "@/features/transactions/screens/TransactionsScreen";
 
 export default function TransactionsRoute() {
   return <TransactionsScreen />;

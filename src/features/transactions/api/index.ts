@@ -2,6 +2,9 @@ export { transactionsApi } from "./transactions.api";
 
 export type {
   GetTransactionsParams,
+  MonthlyReportData,
+  MonthlyReportItem,
+  MonthlyReportResponse,
   TransactionCategoryDTO,
   TransactionDTO,
   TransactionListData,

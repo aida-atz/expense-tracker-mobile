@@ -1,6 +1,4 @@
-export type TransactionType =
-  | "INCOME"
-  | "EXPENSE";
+export type TransactionType = "INCOME" | "EXPENSE";
 
 export type TransactionCategoryDTO = {
   id: string;
@@ -47,4 +45,20 @@ export type GetTransactionsParams = {
   search?: string;
   sortBy?: "createdAt" | "amount";
   sortOrder?: "asc" | "desc";
+};
+export type MonthlyReportItem = {
+  month: number;
+  income: string;
+  expense: string;
+  balance: string;
+};
+
+export type MonthlyReportData = {
+  year: number;
+  months: MonthlyReportItem[];
+};
+
+export type MonthlyReportResponse = {
+  status: "success";
+  data: MonthlyReportData;
 };

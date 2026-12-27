@@ -1,6 +1,10 @@
 import { transactionsApi } from "../api";
 
-import type { GetTransactionsParams, TransactionListData } from "../api";
+import type {
+  GetTransactionsParams,
+  MonthlyReportData,
+  TransactionListData,
+} from "../api";
 
 export const transactionsService = {
   async getTransactions(
@@ -8,6 +12,15 @@ export const transactionsService = {
     signal?: AbortSignal,
   ): Promise<TransactionListData> {
     const response = await transactionsApi.getTransactions(params, signal);
+
+    return response.data;
+  },
+
+  async getMonthlyReport(
+    year: number,
+    signal?: AbortSignal,
+  ): Promise<MonthlyReportData> {
+    const response = await transactionsApi.getMonthlyReport(year, signal);
 
     return response.data;
   },

@@ -6,17 +6,24 @@ import { formatTransactionDate } from "../../utils/formatTransactionDate";
 import { getCategoryAppearance } from "../../utils/getCategoryAppearance";
 import { styles } from "./TransactionItem.styles";
 import type { TransactionItemProps } from "./TransactionItem.types";
-export function TransactionItem({ transaction }: TransactionItemProps) {
+export function TransactionItem({
+  transaction,
+  showDate = true,
+}: TransactionItemProps) {
   const { theme } = useTheme();
 
   const { category, amount, description, createdAt } = transaction;
   const isIncome = category.type === "INCOME";
   const appearance = getCategoryAppearance(category.name, category.type, theme);
-  const date = formatTransactionDate(createdAt);
-  const title = description?.trim() || category.name;
-  const subtitle = description?.trim()
-    ? [category.name, date].filter(Boolean).join(" · ")
-    : date;
+  const date = showDate ? formatTransactionDate(createdAt) : "";
+
+  const trimmedDescription = description?.trim();
+
+  const title = trimmedDescription || category.name;
+
+  const subtitle = [trimmedDescription ? category.name : "", date]
+    .filter(Boolean)
+    .join(" · ");
   const formattedAmount = formatCurrency(amount);
   const amountText = `${isIncome ? "+" : "−"} ${formattedAmount}`;
   return (
@@ -45,9 +52,11 @@ export function TransactionItem({ transaction }: TransactionItemProps) {
         <AppText numberOfLines={1} style={styles.title}>
           {title}
         </AppText>
-        <AppText color="secondary" numberOfLines={1} style={styles.subtitle}>
-          {subtitle}
-        </AppText>
+        {subtitle ? (
+          <AppText color="secondary" numberOfLines={1} style={styles.subtitle}>
+            {subtitle}
+          </AppText>
+        ) : null}
       </View>
       <AppText color={isIncome ? "income" : "expense"} style={styles.amount}>
         {amountText}
