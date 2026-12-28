@@ -1,15 +1,27 @@
 import { useMemo } from "react";
 import { View } from "react-native";
-
 import Wallet from "lucide-react-native/icons/wallet";
-
 import { useTheme } from "@/shared/theme";
-
 import { AppIcon, AppText } from "@/components/ui";
+import type { ReactNode } from "react";
+import type { ViewProps } from "react-native";
+import { StyleSheet } from "react-native";
+import type { Theme } from "@/shared/theme";
 
-import type { AuthHeaderProps } from "./AuthHeader.types";
-
-import { createAuthHeaderStyles } from "./AuthHeader.styles";
+export type AuthHeaderAlignment =
+  | "left"
+  | "center";
+export type AuthHeaderProps = Omit<
+  ViewProps,
+  "children"
+> & {
+  title: string;
+  description?: string;
+  align?: AuthHeaderAlignment;
+  showLogo?: boolean;
+  showBrandName?: boolean;
+  logo?: ReactNode;
+};
 
 export function AuthHeader({
   title,
@@ -75,4 +87,42 @@ export function AuthHeader({
       </View>
     </View>
   );
+}
+
+function createAuthHeaderStyles(theme: Theme) {
+  return StyleSheet.create({
+    container: {
+      gap: theme.spacing[4],
+    },
+
+    centered: {
+      alignItems: "center",
+    },
+
+    brand: {
+      gap: theme.spacing[2],
+    },
+
+    logo: {
+      width: 56,
+      height: 56,
+
+      borderRadius: theme.radius.xl,
+
+      backgroundColor: theme.colors.action.primary,
+
+      alignItems: "center",
+      justifyContent: "center",
+    },
+
+    brandName: {
+      letterSpacing: 1.5,
+      fontFamily: theme.typography.label.fontFamily,
+    },
+
+    content: {
+      gap: theme.spacing[2],
+      width: "100%",
+    },
+  });
 }

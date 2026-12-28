@@ -1,44 +1,47 @@
+import { useState } from "react";
+import { View } from "react-native";
+import { useRouter } from "expo-router";
+
 import { AppScreen, AppText } from "@/components/ui";
 import { useTheme } from "@/shared/theme";
-import { useRouter } from "expo-router";
-import { useMemo, useState } from "react";
-import { View } from "react-native";
-import { AuthFooter, AuthHeader, RegisterForm } from "../../components";
-import { authService } from "../../services";
-import type { RegisterCredentials } from "../../types/auth.types";
-import { getAuthErrorMessage } from "../../utils/getAuthErrorMessage";
-import { createRegisterScreenStyles } from "./RegisterScreen.styles";
+
+import {
+  AuthFooter,
+  AuthHeader,
+  RegisterForm,
+} from "../components";
+
+import { useAuth } from "../context/AuthContext";
+
+import type { RegisterCredentials } from "../types/auth.types";
+
+import { getAuthErrorMessage } from "../utils/getAuthErrorMessage";
+
 export function RegisterScreen() {
   const router = useRouter();
-
   const { theme } = useTheme();
 
-  const styles = useMemo(() => createRegisterScreenStyles(theme), [theme]);
-
-  const [loading, setLoading] = useState(false);
+  const { register, isInitializing, isAuthBusy } = useAuth();
 
   const [error, setError] = useState<string>();
-
   const [message, setMessage] = useState<string>();
 
-  async function handleRegister(credentials: RegisterCredentials) {
+  const loading = isInitializing || isAuthBusy;
+
+  async function handleRegister(
+    credentials: RegisterCredentials,
+  ) {
     if (loading) return;
 
-    setLoading(true);
-    setError("");
-    setMessage("");
+    setError(undefined);
+    setMessage(undefined);
 
     try {
-      await authService.register({
-        email: credentials.email,
-        password: credentials.password,
-      });
+      await register(credentials);
 
       setMessage("Account created successfully!");
     } catch (error) {
       setError(getAuthErrorMessage(error, "register"));
-    } finally {
-      setLoading(false);
     }
   }
 
@@ -49,21 +52,21 @@ export function RegisterScreen() {
       padding="lg"
       gap={8}
       maxContentWidth={480}
-      contentStyle={styles.content}
+      contentStyle={{ justifyContent: "center" }}
     >
       <AuthHeader
         title="Create your account."
         description="Build better financial habits, starting today."
       />
 
-      <View style={styles.formSection}>
+      <View style={{ gap: theme.spacing[6] }}>
         <RegisterForm
           onSubmit={handleRegister}
           loading={loading}
           error={error}
         />
 
-        {message ? (
+        {message && (
           <AppText
             variant="bodySmall"
             color="success"
@@ -72,7 +75,7 @@ export function RegisterScreen() {
           >
             {message}
           </AppText>
-        ) : null}
+        )}
 
         <AuthFooter
           text="Already have an account?"

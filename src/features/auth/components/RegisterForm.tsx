@@ -11,12 +11,18 @@ import { Keyboard, View } from "react-native";
 import {
   registerSchema,
   type RegisterFormValues,
-} from "../../schemas/register.schema";
-import type { RegisterCredentials } from "../../types/auth.types";
-import { PasswordInput } from "../PasswordInput";
-import { PasswordStrength } from "../PasswordStrength";
+} from "../schemas/register.schema";
+import type { RegisterCredentials } from "../types/auth.types";
+import { PasswordInput } from "./PasswordInput";
+import { PasswordStrength } from "./PasswordStrength";
 import { createRegisterFormStyles } from "./RegisterForm.styles";
-import type { RegisterFormProps } from "./RegisterForm.types";
+
+export type RegisterFormProps = {
+  onSubmit: (credentials: RegisterCredentials) => void | Promise<void>;
+
+  loading?: boolean;
+  error?: string;
+};
 
 export function RegisterForm({
   onSubmit,

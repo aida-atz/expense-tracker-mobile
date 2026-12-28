@@ -1,10 +1,15 @@
 import { ApiError, clearAccessToken, setAccessToken } from "@/shared/api";
-import type { AuthUser, LoginRequest, RegisterRequest } from "../api";
-import { authApi } from "../api";
-import { authStorage } from "../storage";
 
-import type { AuthSession } from "../types/auth.types";
+import {
+  authApi,
+  type AuthUser,
+  type LoginRequest,
+  type RegisterRequest,
+} from "./api";
 
+import { authStorage } from "./auth.storage";
+
+import type { AuthSession } from "./types/auth.types";
 export const authService = {
   async login(credentials: LoginRequest): Promise<AuthSession> {
     const response = await authApi.login(credentials);

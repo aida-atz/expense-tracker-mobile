@@ -1,26 +1,23 @@
 import { useMemo } from "react";
 import { Keyboard, View } from "react-native";
-
 import { Controller, useForm } from "react-hook-form";
-
 import { zodResolver } from "@hookform/resolvers/zod";
-
 import AlertCircle from "lucide-react-native/icons/circle-alert";
-
 import ArrowRight from "lucide-react-native/icons/arrow-right";
-
 import { AppButton, AppIcon, AppInput, AppText } from "@/components/ui";
 import Mail from "lucide-react-native/icons/mail";
-
 import { useTheme } from "@/shared/theme";
-
-import { PasswordInput } from "../PasswordInput";
-
-import { loginSchema, type LoginFormValues } from "../../schemas/login.schema";
-
-import type { LoginFormProps } from "./LoginForm.types";
-
+import { PasswordInput } from "./PasswordInput";
+import { loginSchema, type LoginFormValues } from "../schemas/login.schema";
 import { createLoginFormStyles } from "./LoginForm.styles";
+import type { LoginCredentials } from "../types/auth.types";
+
+export type LoginFormProps = {
+  onSubmit: (credentials: LoginCredentials) => void | Promise<void>;
+
+  loading?: boolean;
+  error?: string;
+};
 
 export function LoginForm({
   onSubmit,

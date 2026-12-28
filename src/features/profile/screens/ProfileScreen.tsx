@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { AppButton, AppScreen, AppText } from "@/components/ui";
 
-import { useAuth } from "@/features/auth/hooks/useAuth";
+import { useAuth } from "@/features/auth";
 
 export function ProfileScreen() {
   const { logout, isAuthBusy } = useAuth();

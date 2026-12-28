@@ -1,5 +1,4 @@
-import { AuthProvider } from "@/features/auth";
-import { useAuth } from "@/features/auth/hooks/useAuth";
+import { AuthProvider, useAuth } from "@/features/auth";
 import { ThemeProvider, useTheme } from "@/shared/theme";
 import { createNavigationTheme } from "@/shared/theme/navigationTheme";
 import { useAppFonts } from "@/shared/theme/useAppFonts";

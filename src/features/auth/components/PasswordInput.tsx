@@ -1,13 +1,16 @@
 import { useState } from "react";
-
 import Eye from "lucide-react-native/icons/eye";
-
 import EyeOff from "lucide-react-native/icons/eye-off";
-
 import { AppIcon, AppIconButton, AppInput } from "@/components/ui";
 import Lock from "lucide-react-native/icons/lock";
+import type { AppInputProps } from "@/components/ui";
 
-import type { PasswordInputProps } from "./PasswordInput.types";
+export type PasswordInputProps = Omit<
+  AppInputProps,
+  "secureTextEntry" | "rightIcon" | "multiline"
+> & {
+  defaultVisible?: boolean;
+};
 
 export function PasswordInput({
   defaultVisible = false,

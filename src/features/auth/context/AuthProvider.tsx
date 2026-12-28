@@ -4,19 +4,19 @@ import type { PropsWithChildren } from "react";
 
 import { ApiError, clearAccessToken } from "@/shared/api";
 
-import { AuthContext } from "./AuthContext";
-
-import { authService } from "../services";
-
 import type { AuthUser } from "../api";
+import { authService } from "../auth.service";
 
 import type {
   LoginCredentials,
   RegisterCredentials,
 } from "../types/auth.types";
 
-import type { AuthContextValue, AuthStatus } from "./AuthContext.types";
-
+import {
+  AuthContext,
+  type AuthContextValue,
+  type AuthStatus,
+} from "./AuthContext";
 export function AuthProvider({ children }: PropsWithChildren) {
   const [user, setUser] = useState<AuthUser | null>(null);
 
