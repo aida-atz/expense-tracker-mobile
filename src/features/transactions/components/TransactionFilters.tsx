@@ -1,13 +1,16 @@
-import { View } from "react-native";
-
+import { StyleSheet, View } from "react-native";
 import { AppChip, AppSearchInput } from "@/components/ui";
+import type { TransactionFilter } from "../types/filters.types";
 
-import type {
-  TransactionFilter,
-  TransactionFiltersProps,
-} from "./TransactionFilters.types";
+export type TransactionFiltersProps = {
+  search: string;
 
-import { styles } from "./TransactionFilters.styles";
+  selectedType: TransactionFilter;
+
+  onSearchChange: (value: string) => void;
+
+  onTypeChange: (type: TransactionFilter) => void;
+};
 
 const FILTERS = [
   {
@@ -57,3 +60,18 @@ export function TransactionFilters({
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    gap: 12,
+    paddingTop: 12,
+    paddingBottom: 8,
+  },
+
+  chips: {
+    flexDirection: "row",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: 8,
+  },
+});

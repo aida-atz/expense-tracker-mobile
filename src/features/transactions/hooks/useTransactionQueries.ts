@@ -1,9 +1,5 @@
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
-
-import { transactionsService } from "../services";
-
-import type { GetTransactionsParams } from "../api";
-
+import { transactionsApi, type GetTransactionsParams } from "../api";
 import {
   transactionKeys,
   type InfiniteTransactionsParams,
@@ -16,7 +12,7 @@ export function useTransactions(params: GetTransactionsParams = {}) {
     queryKey: transactionKeys.list(params),
 
     queryFn: ({ signal }) =>
-      transactionsService.getTransactions(params, signal),
+      transactionsApi.getTransactions(params, signal),
   });
 }
 
@@ -24,7 +20,7 @@ export function useTransaction(id: string) {
   return useQuery({
     queryKey: transactionKeys.detail(id),
 
-    queryFn: ({ signal }) => transactionsService.getTransaction(id, signal),
+    queryFn: ({ signal }) => transactionsApi.getTransaction(id, signal),
 
     enabled: Boolean(id),
   });
@@ -49,7 +45,7 @@ export function useInfiniteTransactions(
     initialPageParam: 1,
 
     queryFn: ({ pageParam, signal }) =>
-      transactionsService.getTransactions(
+      transactionsApi.getTransactions(
         {
           ...filters,
           page: pageParam,
@@ -66,7 +62,7 @@ export function useMonthlyReport(year: number, enabled = true) {
   return useQuery({
     queryKey: transactionKeys.monthlyReport(year),
 
-    queryFn: ({ signal }) => transactionsService.getMonthlyReport(year, signal),
+    queryFn: ({ signal }) => transactionsApi.getMonthlyReport(year, signal),
 
     enabled,
   });

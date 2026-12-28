@@ -2,11 +2,16 @@ import { AppIcon, AppText } from "@/components/ui";
 import { useTheme } from "@/shared/theme";
 import { formatCurrency } from "@/shared/utils";
 import { useRouter } from "expo-router";
-import { Pressable, View } from "react-native";
-import { formatTransactionDate } from "../../utils/formatTransactionDate";
-import { getCategoryAppearance } from "../../utils/getCategoryAppearance";
-import { styles } from "./TransactionItem.styles";
-import type { TransactionItemProps } from "./TransactionItem.types";
+import { Pressable, StyleSheet, View } from "react-native";
+import { formatTransactionDate } from "../utils/formatTransactionDate";
+import { getCategoryAppearance } from "../utils/getCategoryAppearance";
+import type { TransactionDTO } from "../api";
+
+export type TransactionItemProps = {
+  transaction: TransactionDTO;
+  showDate?: boolean;
+  onPress?: (transactionId: string) => void;
+};
 
 export function TransactionItem({
   transaction,
@@ -31,11 +36,11 @@ export function TransactionItem({
 
   const subtitle = [trimmedDescription ? category.name : "", date]
     .filter(Boolean)
-    .join(" · ");
+    .join(" \u00B7 ");
 
   const formattedAmount = formatCurrency(amount);
 
-  const amountText = `${isIncome ? "+" : "−"} ${formattedAmount}`;
+  const amountText = `${isIncome ? "+" : "\u2212"} ${formattedAmount}`;
 
   function handlePress() {
     if (onPress) {
@@ -94,3 +99,55 @@ export function TransactionItem({
     </Pressable>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    minHeight: 54,
+    paddingVertical: 6,
+  },
+
+  iconContainer: {
+    width: 42,
+    height: 42,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  information: {
+    flex: 1,
+    minWidth: 0,
+    gap: 2,
+  },
+
+  title: {
+    fontSize: 14,
+    fontWeight: "600",
+    lineHeight: 20,
+  },
+
+  subtitle: {
+    fontSize: 11,
+    lineHeight: 16,
+  },
+
+  amount: {
+    fontSize: 14,
+    fontWeight: "600",
+    lineHeight: 20,
+    textAlign: "right",
+    flexShrink: 1,
+    fontVariant: ["tabular-nums"],
+  },
+  pressed: {
+    opacity: 0.65,
+    transform: [
+      {
+        scale: 0.99,
+      },
+    ],
+  },
+});

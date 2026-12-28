@@ -6,9 +6,23 @@ import { AppText } from "@/components/ui";
 
 import { useTheme } from "@/shared/theme";
 
-import type { TransactionAmountInputProps } from "./TransactionAmountInput.types";
+import type { CategoryType } from "@/features/categories";
 
 import { createTransactionAmountInputStyles } from "./TransactionAmountInput.styles";
+
+export type TransactionAmountInputProps = {
+  value: string;
+
+  type: CategoryType;
+
+  onChange: (value: string) => void;
+
+  onBlur?: () => void;
+
+  error?: string;
+
+  disabled?: boolean;
+};
 
 const AMOUNT_PATTERN = /^\d{0,10}([.,]\d{0,2})?$/;
 

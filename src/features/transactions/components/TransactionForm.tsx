@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMemo, useRef } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
-import { ActivityIndicator, Keyboard, View } from "react-native";
+import { ActivityIndicator, Keyboard, StyleSheet, View } from "react-native";
 
 import {
   AppButton,
@@ -12,17 +12,25 @@ import {
 } from "@/components/ui";
 import { useCategories, type CategoryType } from "@/features/categories";
 import { ApiError } from "@/shared/api";
-import { useTheme } from "@/shared/theme";
+import { useTheme, type Theme } from "@/shared/theme";
 import {
   transactionDefaults,
   transactionSchema,
   type TransactionFormValues,
   type ValidatedTransaction,
-} from "../../schemas/transaction.schema";
-import { TransactionAmountInput } from "../TransactionAmountInput";
-import { TransactionCategorySelector } from "../TransactionCategorySelector";
-import { createTransactionFormStyles } from "./TransactionForm.styles";
-import type { TransactionFormProps } from "./TransactionForm.types";
+} from "../schemas/transaction.schema";
+import { TransactionAmountInput } from "./TransactionAmountInput";
+import { TransactionCategorySelector } from "./TransactionCategorySelector";
+import type { TransactionCategoryDTO } from "../api";
+
+export type TransactionFormProps = {
+  initialValues?: TransactionFormValues;
+  initialCategory?: TransactionCategoryDTO;
+  onSubmit: (values: ValidatedTransaction) => Promise<void>;
+  onCancel: () => void;
+  submitLabel?: string;
+  mode?: "create" | "edit";
+};
 
 const TYPES = [
   { label: "Expense", value: "EXPENSE" },
@@ -254,4 +262,16 @@ export function TransactionForm({
       </View>
     </View>
   );
+}
+
+function createTransactionFormStyles(theme: Theme) {
+  return StyleSheet.create({
+    form: { gap: theme.spacing[5] },
+    categories: { gap: theme.spacing[4] },
+    actions: { gap: theme.spacing[3] },
+    notes: {
+      minHeight: theme.spacing[20],
+      textAlignVertical: "top",
+    },
+  });
 }

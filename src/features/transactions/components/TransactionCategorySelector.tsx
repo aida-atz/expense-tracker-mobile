@@ -1,10 +1,17 @@
 import { useMemo, useState } from "react";
-import { Pressable, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import { AppIcon, AppText } from "@/components/ui";
-import { useTheme } from "@/shared/theme";
-import { getCategoryAppearance } from "../../utils/getCategoryAppearance";
-import { createSelectorStyles } from "./TransactionCategorySelector.styles";
-import type { TransactionCategorySelectorProps } from "./TransactionCategorySelector.types";
+import { useTheme, type Theme } from "@/shared/theme";
+import { getCategoryAppearance } from "../utils/getCategoryAppearance";
+import type { CategoryDTO } from "@/features/categories";
+
+export type TransactionCategorySelectorProps = {
+  categories: readonly Pick<CategoryDTO, "id" | "name" | "type">[];
+  value: string | null;
+  onChange: (id: string) => void;
+  disabled?: boolean;
+  error?: string;
+};
 
 export function TransactionCategorySelector({
   categories,
@@ -77,4 +84,43 @@ export function TransactionCategorySelector({
       ) : null}
     </View>
   );
+}
+
+function createSelectorStyles(theme: Theme) {
+  return StyleSheet.create({
+    container: { gap: theme.spacing[2] },
+    grid: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      rowGap: theme.spacing[4],
+    },
+    option: {
+      alignItems: "center",
+      gap: theme.spacing[2],
+      paddingHorizontal: theme.spacing[1],
+      paddingVertical: theme.spacing[1],
+    },
+    icon: {
+      width: theme.spacing[12],
+      height: theme.spacing[12],
+      borderRadius: theme.radius.lg,
+      borderWidth: 2,
+      borderColor: "transparent",
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    selected: { borderColor: theme.colors.border.focus },
+    label: {
+      ...theme.typography.caption,
+      textAlign: "center",
+      color: theme.colors.text.secondary,
+      width: "100%",
+    },
+    selectedLabel: {
+      color: theme.colors.text.primary,
+      fontFamily: theme.typography.h2.fontFamily,
+    },
+    pressed: { opacity: 0.72 },
+    disabled: { opacity: 0.5 },
+  });
 }

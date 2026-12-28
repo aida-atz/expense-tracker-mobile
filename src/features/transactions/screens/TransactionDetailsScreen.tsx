@@ -17,7 +17,7 @@ import { useRouter } from "expo-router";
 import Pencil from "lucide-react-native/icons/pencil";
 import Trash2 from "lucide-react-native/icons/trash-2";
 import X from "lucide-react-native/icons/x";
-import { useMemo, useRef, useState } from "react";
+import { Fragment, useMemo, useRef, useState } from "react";
 import { View } from "react-native";
 import type { TransactionDTO } from "../api";
 import { useDeleteTransaction, useTransaction } from "../hooks";
@@ -275,7 +275,24 @@ function TransactionDetailsContent({
   const formattedAmount = formatCurrency(amount);
 
   const amountText = `${isIncome ? "+" : "\u2212"} ${formattedAmount}`;
-
+  const information = [
+    {
+      label: "Category",
+      value: category.name,
+    },
+    {
+      label: "Type",
+      value: isIncome ? "Income" : "Expense",
+    },
+    {
+      label: "Date",
+      value: formattedDate,
+    },
+    {
+      label: "Time",
+      value: formattedTime,
+    },
+  ];
   return (
     <>
       <View style={styles.overview}>
@@ -319,39 +336,17 @@ function TransactionDetailsContent({
         <AppText variant="h3">Information</AppText>
 
         <AppCard variant="default" padding="lg" radius="xl" gap={3}>
-          <View style={styles.row}>
-            <AppText style={styles.rowLabel}>Category</AppText>
+          {information.map(({ label, value }) => (
+            <Fragment key={label}>
+              <View style={styles.row}>
+                <AppText style={styles.rowLabel}>{label}</AppText>
 
-            <AppText style={styles.rowValue}>{category.name}</AppText>
-          </View>
+                <AppText style={styles.rowValue}>{value}</AppText>
+              </View>
 
-          <View style={styles.divider} />
-
-          <View style={styles.row}>
-            <AppText style={styles.rowLabel}>Type</AppText>
-
-            <AppText style={styles.rowValue}>
-              {isIncome ? "Income" : "Expense"}
-            </AppText>
-          </View>
-
-          <View style={styles.divider} />
-
-          <View style={styles.row}>
-            <AppText style={styles.rowLabel}>Date</AppText>
-
-            <AppText style={styles.rowValue}>{formattedDate}</AppText>
-          </View>
-
-          <View style={styles.divider} />
-
-          <View style={styles.row}>
-            <AppText style={styles.rowLabel}>Time</AppText>
-
-            <AppText style={styles.rowValue}>{formattedTime}</AppText>
-          </View>
-
-          <View style={styles.divider} />
+              <View style={styles.divider} />
+            </Fragment>
+          ))}
 
           <View style={styles.description}>
             <AppText style={styles.rowLabel}>Description</AppText>

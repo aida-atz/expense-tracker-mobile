@@ -6,11 +6,17 @@ import {
 
 import { dashboardKeys } from "@/features/dashboard/hooks";
 
-import { transactionsService } from "../services";
+import {
+  transactionsApi,
+  type UpdateTransactionRequest,
+} from "../api";
+
+import {
+  toCreateTransactionRequest,
+  type ValidatedTransaction,
+} from "../schemas/transaction.schema";
 
 import { transactionKeys } from "./transactionKeys";
-
-import type { UpdateTransactionRequest } from "../api";
 
 type UpdateTransactionVariables = {
   id: string;
@@ -40,7 +46,10 @@ export function useCreateTransaction() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: transactionsService.createTransaction,
+    mutationFn: (values: ValidatedTransaction) =>
+      transactionsApi.createTransaction(
+        toCreateTransactionRequest(values),
+      ),
 
     retry: false,
 
@@ -55,33 +64,39 @@ export function useUpdateTransaction() {
 
   return useMutation({
     mutationFn: ({ id, changes }: UpdateTransactionVariables) =>
-      transactionsService.updateTransaction(id, changes),
+      transactionsApi.updateTransaction(id, changes),
 
     retry: false,
 
     onSuccess: (updatedTransaction, { id }) => {
-      queryClient.setQueryData(transactionKeys.detail(id), updatedTransaction);
+      queryClient.setQueryData(
+        transactionKeys.detail(id),
+        updatedTransaction,
+      );
 
       invalidateTransactionQueries(queryClient);
     },
   });
 }
+
 export function useDeleteTransaction() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: transactionsService.deleteTransaction,
+    mutationFn: transactionsApi.deleteTransaction,
 
     retry: false,
 
     onSuccess: async (deletedId) => {
+      const queryKey = transactionKeys.detail(deletedId);
+
       await queryClient.cancelQueries({
-        queryKey: transactionKeys.detail(deletedId),
+        queryKey,
         exact: true,
       });
 
       queryClient.removeQueries({
-        queryKey: transactionKeys.detail(deletedId),
+        queryKey,
         exact: true,
       });
 

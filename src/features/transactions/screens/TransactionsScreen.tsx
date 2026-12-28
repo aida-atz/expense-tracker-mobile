@@ -10,18 +10,18 @@ import { useTheme } from "@/shared/theme";
 import { useRouter } from "expo-router";
 import { useMemo, useState } from "react";
 import { ActivityIndicator, SectionList, View } from "react-native";
-import type { TransactionDTO } from "../../api";
-import { MonthlySummaryCard } from "../../components/MonthlySummaryCard";
-import { TransactionFilters } from "../../components/TransactionFilters";
-import { TransactionItem } from "../../components/TransactionItem";
-import { TransactionSectionHeader } from "../../components/TransactionSectionHeader";
-import { TransactionSkeleton } from "../../components/TransactionSkeleton";
-import { useInfiniteTransactions, useMonthlyReport } from "../../hooks";
-import type { TransactionFilter } from "../../types/filters.types";
+import type { TransactionDTO } from "../api";
+import { MonthlySummaryCard } from "../components/MonthlySummaryCard";
+import { TransactionFilters } from "../components/TransactionFilters";
+import { TransactionItem } from "../components/TransactionItem";
+import { TransactionSectionHeader } from "../components/TransactionSectionHeader";
+import { TransactionSkeleton } from "../components/TransactionSkeleton";
+import { useInfiniteTransactions, useMonthlyReport } from "../hooks";
+import type { TransactionFilter } from "../types/filters.types";
 import {
   groupTransactionsByDate,
   type TransactionSection,
-} from "../../utils/groupTransactionsByDate";
+} from "../utils/groupTransactionsByDate";
 import { styles } from "./TransactionsScreen.styles";
 
 function ItemSeparator() {
@@ -52,35 +52,28 @@ export function TransactionsScreen() {
   const now = new Date();
 
   const currentYear = now.getFullYear();
-
   const currentMonth = now.getMonth() + 1;
 
   const isJanuary = currentMonth === 1;
+  const previousMonth = isJanuary ? 12 : currentMonth - 1;
 
   const currentReport = useMonthlyReport(currentYear);
 
   const previousReport = useMonthlyReport(currentYear - 1, isJanuary);
-  const currentMonthData = currentReport.data?.months.find(
-    (item) => item.month === currentMonth,
-  );
 
-  const previousMonthData = isJanuary
-    ? previousReport.data?.months.find((item) => item.month === 12)
-    : currentReport.data?.months.find(
-        (item) => item.month === currentMonth - 1,
-      );
+  const previousMonthReport = isJanuary ? previousReport : currentReport;
 
   const summaryType = selectedType === "INCOME" ? "INCOME" : "EXPENSE";
 
-  const currentAmount =
-    summaryType === "INCOME"
-      ? currentMonthData?.income
-      : currentMonthData?.expense;
+  const amountKey = summaryType === "INCOME" ? "income" : "expense";
 
-  const previousAmount =
-    summaryType === "INCOME"
-      ? previousMonthData?.income
-      : previousMonthData?.expense;
+  const currentAmount = currentReport.data?.months.find(
+    (item) => item.month === currentMonth,
+  )?.[amountKey];
+
+  const previousAmount = previousMonthReport.data?.months.find(
+    (item) => item.month === previousMonth,
+  )?.[amountKey];
   const debouncedSearch = useDebounce(search.trim(), 400);
 
   const activeSearch = search.trim() ? debouncedSearch : "";
@@ -98,15 +91,7 @@ export function TransactionsScreen() {
     fetchNextPage,
     refetch,
   } = useInfiniteTransactions({
-    limit: 20,
-
-    sortBy: "createdAt",
-
-    sortOrder: "desc",
-
-    ...(activeSearch && {
-      search: activeSearch,
-    }),
+    ...(activeSearch && { search: activeSearch }),
 
     ...(selectedType !== "ALL" && {
       type: selectedType,
@@ -220,43 +205,35 @@ export function TransactionsScreen() {
       );
     }
 
-    if (isFetchNextPageError) {
-      return (
-        <View style={styles.footer}>
-          <AppText color="error" align="center">
-            Could not load more transactions.
-          </AppText>
+    const hasRefreshError = isError && sections.length > 0;
 
-          <AppButton
-            variant="outline"
-            disabled={isFetching}
-            onPress={() => void fetchNextPage()}
-          >
-            Try again
-          </AppButton>
-        </View>
-      );
+    if (!isFetchNextPageError && !hasRefreshError) {
+      return undefined;
     }
 
-    if (isError && sections.length > 0) {
-      return (
-        <View style={styles.footer}>
-          <AppText color="error" align="center">
-            Could not refresh transactions.
-          </AppText>
+    const message = isFetchNextPageError
+      ? "Could not load more transactions."
+      : "Could not refresh transactions.";
 
-          <AppButton
-            variant="outline"
-            disabled={isFetching}
-            onPress={handleRefresh}
-          >
-            Try again
-          </AppButton>
-        </View>
-      );
-    }
+    const handleRetry = isFetchNextPageError
+      ? () => void fetchNextPage()
+      : handleRefresh;
 
-    return undefined;
+    return (
+      <View style={styles.footer}>
+        <AppText color="error" align="center">
+          {message}
+        </AppText>
+
+        <AppButton
+          variant="outline"
+          disabled={isFetching}
+          onPress={handleRetry}
+        >
+          Try again
+        </AppButton>
+      </View>
+    );
   }
 
   return (
