@@ -1,9 +1,27 @@
-import axios from "axios";
-import { API_CONFIG } from "./api.config";
+import { create, isAxiosError } from "axios";
 import { normalizeApiError } from "./normalizeApiError";
-import { getAccessToken } from "./tokenManager";
 
-export const apiClient = axios.create({
+import {
+  getAccessToken,
+  getSessionVersion,
+  notifySessionExpired,
+} from "./tokenManager";
+
+const apiUrl = process.env.EXPO_PUBLIC_API_URL;
+
+if (!apiUrl?.trim()) {
+  throw new Error("EXPO_PUBLIC_API_URL is not defined");
+}
+
+const API_CONFIG = {
+  baseURL: apiUrl.trim().replace(/\/+$/, ""),
+  timeout: 10_000,
+} as const;
+
+const publicEndpoints = new Set(["/auth/login", "/auth/register"]);
+
+const requestSessions = new WeakMap<object, number>();
+export const apiClient = create({
   baseURL: API_CONFIG.baseURL,
 
   timeout: API_CONFIG.timeout,
@@ -16,36 +34,52 @@ export const apiClient = axios.create({
 
 apiClient.interceptors.request.use(
   (config) => {
-    const token = getAccessToken();
-    const isRelativeEndpoint =
-      typeof config.url === "string" &&
-      config.url.startsWith("/") &&
-      !config.url.startsWith("//") &&
-      !config.url.includes("\\") &&
-      config.baseURL === API_CONFIG.baseURL;
+    const url = config.url;
 
-    if (!isRelativeEndpoint) {
+    if (
+      typeof url !== "string" ||
+      !url.startsWith("/") ||
+      url.startsWith("//") ||
+      url.includes("\\") ||
+      config.baseURL !== API_CONFIG.baseURL
+    ) {
       throw new Error("Only internal API endpoints are allowed");
     }
 
-    if (token) {
+    const pathname = url.split(/[?#]/)[0];
+
+    const token = getAccessToken();
+
+    if (token && !publicEndpoints.has(pathname)) {
       config.headers.set("Authorization", `Bearer ${token}`);
+
+      requestSessions.set(config, getSessionVersion());
     }
 
     return config;
   },
 
-  (error) => {
-    return Promise.reject(error);
+  (error: unknown) => {
+    throw error;
+  },
+
+  {
+    synchronous: true,
   },
 );
 
 apiClient.interceptors.response.use(
-  (response) => {
-    return response;
-  },
+  (response) => response,
 
   (error: unknown) => {
+    if (isAxiosError(error) && error.response?.status === 401 && error.config) {
+      const version = requestSessions.get(error.config);
+
+      if (version !== undefined) {
+        notifySessionExpired(version);
+      }
+    }
+
     return Promise.reject(normalizeApiError(error));
   },
 );

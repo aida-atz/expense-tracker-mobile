@@ -1,5 +1,7 @@
+import { AppToast } from "@/components/ui/AppToast";
+import { useReducedMotion } from "@/shared/hooks";
+import { useTheme } from "@/shared/theme";
 import {
-  createContext,
   useCallback,
   useEffect,
   useMemo,
@@ -7,27 +9,15 @@ import {
   useState,
   type PropsWithChildren,
 } from "react";
-
 import { AccessibilityInfo, Platform, StyleSheet, View } from "react-native";
-
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-
-import { AppToast } from "@/components/ui/AppToast";
-
-import { useReducedMotion } from "@/hooks/useReducedMotion";
-
-import { useTheme } from "@/shared/theme";
-
-import type {
-  ToastContextValue,
-  ToastOptions,
-  ToastState,
-} from "./toast.types";
+import {
+  ToastContext,
+  type ToastOptions,
+  type ToastState,
+} from "./ToastContext";
 
 const DEFAULT_DURATION = 3500;
-
-export const ToastContext = createContext<ToastContextValue | null>(null);
-
 export function ToastProvider({ children }: PropsWithChildren) {
   const { theme } = useTheme();
 

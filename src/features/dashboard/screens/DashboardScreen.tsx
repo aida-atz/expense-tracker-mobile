@@ -17,7 +17,9 @@ import { AppButton, AppScreen, AppText } from "@/components/ui";
 
 import { useTransactions } from "@/features/transactions/hooks";
 
-import { BalanceCard, DashboardHeader, RecentActivity } from "../components";
+import { BalanceCard } from "../components/BalanceCard";
+import { DashboardHeader } from "../components/DashboardHeader";
+import { RecentActivity } from "../components/RecentActivity";
 
 import { useDashboardSummary } from "../hooks";
 

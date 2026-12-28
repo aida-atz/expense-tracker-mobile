@@ -17,8 +17,9 @@ export const lightColors = {
     link: colors.blue[700],
   },
   brand: {
-    primary: colors.navy[900],
+    primary: colors.lime[400],
     accent: colors.lime[400],
+    onAccent: colors.navy[900],
     secondary: colors.lilac[300],
   },
   action: {

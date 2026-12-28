@@ -1,8 +1,10 @@
-import { AuthProvider } from "@/features/auth";
-import { useAuth } from "@/features/auth/hooks/useAuth";
-import { ThemeProvider, useTheme } from "@/shared/theme";
-import { createNavigationTheme } from "@/shared/theme/navigationTheme";
-import { useAppFonts } from "@/shared/theme/useAppFonts";
+import { AuthProvider, useAuth } from "@/features/auth";
+import {
+  createNavigationTheme,
+  ThemeProvider,
+  useAppFonts,
+  useTheme,
+} from "@/shared/theme";
 import { ToastProvider } from "@/shared/toast";
 import { Stack } from "expo-router";
 import { ThemeProvider as NavigationThemeProvider } from "expo-router/react-navigation";
@@ -72,11 +74,11 @@ function AppContent() {
 export default function RootLayout() {
   return (
     <ThemeProvider>
-      <AuthProvider>
-        <ToastProvider>
+      <ToastProvider>
+        <AuthProvider>
           <AppContent />
-        </ToastProvider>
-      </AuthProvider>
+        </AuthProvider>
+      </ToastProvider>
     </ThemeProvider>
   );
 }

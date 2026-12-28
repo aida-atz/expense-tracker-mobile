@@ -21,5 +21,4 @@ export const icons = {
 
 export type IconSize = keyof typeof iconSize;
 
-export type IconStrokeWidth =
-  keyof typeof iconStrokeWidth;
+export type IconStrokeWidth = keyof typeof iconStrokeWidth;

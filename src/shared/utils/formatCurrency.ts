@@ -2,7 +2,7 @@ export function formatCurrency(value: string): string {
   const match = /^(-?)(\d+)(?:\.(\d{1,2}))?$/.exec(value.trim());
 
   if (!match) {
-    return "—";
+    return "\u2014";
   }
 
   const [, sign, whole, fraction = ""] = match;
@@ -15,5 +15,5 @@ export function formatCurrency(value: string): string {
 
   const prefix = digits === "0" && cents === "00" ? "" : sign;
 
-  return `${prefix}€\u00A0${amount}.${cents}`;
+  return `${prefix}\u20AC\u00A0${amount}.${cents}`;
 }

@@ -1,5 +1,12 @@
 export { ThemeProvider } from "./ThemeProvider";
-export { useTheme } from "./useTheme";
+
+export { useTheme } from "./ThemeContext";
+
+export { useAppFonts } from "./useAppFonts";
+
+export { createNavigationTheme } from "./navigationTheme";
+
+export { createShadowStyle } from "./utils/createShadowStyle";
 
 export type {
   SemanticColors,
@@ -11,4 +18,5 @@ export type {
 export type { TypographyVariant } from "./tokens/typography";
 
 export type { IconSize, IconStrokeWidth } from "./tokens/icons";
+
 export type { ShadowVariant } from "./tokens/shadows";

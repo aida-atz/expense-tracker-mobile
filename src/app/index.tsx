@@ -1,5 +1,5 @@
-import { Redirect } from "expo-router";
+import { LoginScreen } from "@/features/auth";
 
 export default function Index() {
-  return <Redirect href="/login" />;
+  return <LoginScreen />;
 }

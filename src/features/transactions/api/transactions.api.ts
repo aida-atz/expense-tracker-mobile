@@ -5,7 +5,10 @@ import type {
   CreateTransactionResponse,
   DeleteTransactionResponse,
   GetTransactionsParams,
+  MonthlyReportData,
   MonthlyReportResponse,
+  TransactionDTO,
+  TransactionListData,
   TransactionResponse,
   TransactionsResponse,
   UpdateTransactionRequest,
@@ -16,8 +19,8 @@ export const transactionsApi = {
   async getTransactions(
     params: GetTransactionsParams = {},
     signal?: AbortSignal,
-  ): Promise<TransactionsResponse> {
-    const response = await apiClient.get<TransactionsResponse>(
+  ): Promise<TransactionListData> {
+    const { data } = await apiClient.get<TransactionsResponse>(
       "/transactions",
       {
         params,
@@ -25,26 +28,26 @@ export const transactionsApi = {
       },
     );
 
-    return response.data;
+    return data.data;
   },
+
   async getTransaction(
     id: string,
     signal?: AbortSignal,
-  ): Promise<TransactionResponse> {
-    const response = await apiClient.get<TransactionResponse>(
+  ): Promise<TransactionDTO> {
+    const { data } = await apiClient.get<TransactionResponse>(
       `/transactions/${encodeURIComponent(id)}`,
-      {
-        signal,
-      },
+      { signal },
     );
 
-    return response.data;
+    return data.data.transaction;
   },
+
   async getMonthlyReport(
     year: number,
     signal?: AbortSignal,
-  ): Promise<MonthlyReportResponse> {
-    const response = await apiClient.get<MonthlyReportResponse>(
+  ): Promise<MonthlyReportData> {
+    const { data } = await apiClient.get<MonthlyReportResponse>(
       "/transactions/reports/monthly",
       {
         params: { year },
@@ -52,34 +55,37 @@ export const transactionsApi = {
       },
     );
 
-    return response.data;
+    return data.data;
   },
+
   async createTransaction(
     body: CreateTransactionRequest,
-  ): Promise<CreateTransactionResponse> {
-    const response = await apiClient.post<CreateTransactionResponse>(
+  ): Promise<TransactionDTO> {
+    const { data } = await apiClient.post<CreateTransactionResponse>(
       "/transactions",
       body,
     );
 
-    return response.data;
+    return data.data.transaction;
   },
+
   async updateTransaction(
     id: string,
     body: UpdateTransactionRequest,
-  ): Promise<UpdateTransactionResponse> {
-    const response = await apiClient.patch<UpdateTransactionResponse>(
+  ): Promise<TransactionDTO> {
+    const { data } = await apiClient.patch<UpdateTransactionResponse>(
       `/transactions/${encodeURIComponent(id)}`,
       body,
     );
 
-    return response.data;
+    return data.data.transaction;
   },
-  async deleteTransaction(id: string): Promise<DeleteTransactionResponse> {
-    const response = await apiClient.delete<DeleteTransactionResponse>(
+
+  async deleteTransaction(id: string): Promise<string> {
+    const { data } = await apiClient.delete<DeleteTransactionResponse>(
       `/transactions/${encodeURIComponent(id)}`,
     );
 
-    return response.data;
+    return data.data.transaction.id;
   },
 };

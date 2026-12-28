@@ -1,3 +1,7 @@
-export { AuthProvider } from "./context";
-export { useAuth } from "./hooks";
-export { LoginScreen, RegisterScreen } from "./screens";
+export { AuthProvider } from "./context/AuthProvider";
+
+export { useAuth } from "./context/AuthContext";
+
+export { LoginScreen } from "./screens/LoginScreen";
+
+export { RegisterScreen } from "./screens/RegisterScreen";

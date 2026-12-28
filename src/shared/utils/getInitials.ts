@@ -1,17 +1,16 @@
 export function getInitials(name?: string): string {
-  if (!name?.trim()) {
+  const trimmedName = name?.trim();
+
+  if (!trimmedName) {
     return "";
   }
 
-  const words = name.trim().split(/\s+/);
+  const words = trimmedName.split(/\s+/);
 
   const first = Array.from(words[0])[0] ?? "";
 
-  if (words.length === 1) {
-    return first.toUpperCase();
-  }
-
-  const last = Array.from(words[words.length - 1])[0] ?? "";
+  const last =
+    words.length > 1 ? (Array.from(words[words.length - 1])[0] ?? "") : "";
 
   return `${first}${last}`.toUpperCase();
 }
