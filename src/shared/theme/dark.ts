@@ -19,8 +19,9 @@ export const darkColors = {
   },
 
   brand: {
-    primary: colors.lime[400],
+    primary: colors.navy[900],
     accent: colors.lime[400],
+    onAccent: colors.navy[900],
     secondary: colors.lilac[300],
   },
 

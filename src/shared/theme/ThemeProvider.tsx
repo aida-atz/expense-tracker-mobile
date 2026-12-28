@@ -1,9 +1,18 @@
-import type { PropsWithChildren } from "react";
-import { useEffect, useMemo, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type PropsWithChildren,
+} from "react";
+
 import { useColorScheme } from "react-native";
-import type { ThemeContextValue } from "./ThemeContext";
-import { ThemeContext } from "./ThemeContext";
+
+import { ThemeContext, type ThemeContextValue } from "./ThemeContext";
+
 import { getThemePreference, saveThemePreference } from "./themeStorage";
+
 import { themes } from "./themes";
 
 import type { ThemeMode, ThemePreference } from "./types";
@@ -11,27 +20,33 @@ import type { ThemeMode, ThemePreference } from "./types";
 export function ThemeProvider({ children }: PropsWithChildren) {
   const systemColorScheme = useColorScheme();
 
-  const [preference, setPreference] = useState<ThemePreference>("system");
+  const [preference, setPreferenceState] = useState<ThemePreference>("system");
 
   const [isHydrated, setIsHydrated] = useState(false);
+
+  const saveQueue = useRef(Promise.resolve());
+
+  const preferenceChanged = useRef(false);
+
   const mode: ThemeMode =
     preference === "system" ? (systemColorScheme ?? "light") : preference;
 
   const theme = themes[mode];
+
   useEffect(() => {
-    let isActive = true;
+    let active = true;
 
     async function hydrateTheme() {
       try {
         const storedPreference = await getThemePreference();
 
-        if (isActive && storedPreference !== null) {
-          setPreference(storedPreference);
+        if (active && !preferenceChanged.current && storedPreference !== null) {
+          setPreferenceState(storedPreference);
         }
       } catch (error) {
         console.error("Failed to load theme preference:", error);
       } finally {
-        if (isActive) {
+        if (active) {
           setIsHydrated(true);
         }
       }
@@ -40,18 +55,22 @@ export function ThemeProvider({ children }: PropsWithChildren) {
     void hydrateTheme();
 
     return () => {
-      isActive = false;
+      active = false;
     };
   }, []);
-  useEffect(() => {
-    if (!isHydrated) {
-      return;
-    }
 
-    saveThemePreference(preference).catch((error) => {
-      console.error("Failed to save theme preference:", error);
-    });
-  }, [preference, isHydrated]);
+  const setPreference = useCallback((nextPreference: ThemePreference) => {
+    preferenceChanged.current = true;
+
+    setPreferenceState(nextPreference);
+
+    saveQueue.current = saveQueue.current
+      .then(() => saveThemePreference(nextPreference))
+      .catch((error) => {
+        console.error("Failed to save theme preference:", error);
+      });
+  }, []);
+
   const value = useMemo<ThemeContextValue>(
     () => ({
       theme,
@@ -60,7 +79,7 @@ export function ThemeProvider({ children }: PropsWithChildren) {
       isHydrated,
       setPreference,
     }),
-    [theme, mode, preference, isHydrated],
+    [theme, mode, preference, isHydrated, setPreference],
   );
 
   return (

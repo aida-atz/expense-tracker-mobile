@@ -1,7 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
-import { categoriesService } from "../services";
-import { categoryKeys } from "./categoryKeys";
-import type { CategoryType } from "../api";
+import { categoriesApi } from "../api/categories.api";
+import type { CategoryType } from "../api/categories.api.types";
+
+export const categoryKeys = {
+  all: ["categories"] as const,
+  lists: () => [...categoryKeys.all, "list"] as const,
+  list: () => [...categoryKeys.lists(), "all"] as const,
+  details: () => [...categoryKeys.all, "detail"] as const,
+  detail: (id: string) => [...categoryKeys.details(), id] as const,
+};
 
 type UseCategoriesOptions = {
   type?: CategoryType;
@@ -18,7 +25,7 @@ export function useCategories({
   return useQuery({
     queryKey: categoryKeys.list(),
 
-    queryFn: ({ signal }) => categoriesService.getCategories(signal),
+    queryFn: ({ signal }) => categoriesApi.getCategories(signal),
 
     staleTime: FIVE_MINUTES,
 

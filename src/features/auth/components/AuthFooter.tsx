@@ -1,9 +1,8 @@
 import { useMemo } from "react";
-import { Pressable, View } from "react-native";
+import { Pressable, View , StyleSheet } from "react-native";
 import { useTheme } from "@/shared/theme";
 import { AppText } from "@/components/ui";
 import type { ViewProps } from "react-native";
-import { StyleSheet } from "react-native";
 import type { Theme } from "@/shared/theme";
 
 export type AuthFooterProps = Omit<ViewProps, "children"> & {

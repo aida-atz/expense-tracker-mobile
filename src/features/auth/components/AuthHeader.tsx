@@ -1,11 +1,10 @@
 import { useMemo } from "react";
-import { View } from "react-native";
+import { View , StyleSheet } from "react-native";
 import Wallet from "lucide-react-native/icons/wallet";
 import { useTheme } from "@/shared/theme";
 import { AppIcon, AppText } from "@/components/ui";
 import type { ReactNode } from "react";
 import type { ViewProps } from "react-native";
-import { StyleSheet } from "react-native";
 import type { Theme } from "@/shared/theme";
 
 export type AuthHeaderAlignment =

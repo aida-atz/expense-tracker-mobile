@@ -2,7 +2,7 @@ import { StyleSheet } from "react-native";
 
 import { TabList, Tabs, TabSlot, TabTrigger } from "expo-router/ui";
 
-import { BottomTabBar } from "@/components/navigation";
+import { BottomTabBar, tabs } from "@/components/navigation";
 
 import { useTheme } from "@/shared/theme";
 export const unstable_settings = {
@@ -25,13 +25,9 @@ export default function TabsLayout() {
       <BottomTabBar />
 
       <TabList style={styles.hiddenTabList}>
-        <TabTrigger name="dashboard" href="/dashboard" />
-
-        <TabTrigger name="transactions" href="/transactions" />
-
-        <TabTrigger name="reports" href="/reports" />
-
-        <TabTrigger name="profile" href="/profile" />
+        {tabs.map(({ name, href }) => (
+          <TabTrigger key={name} name={name} href={href} />
+        ))}
       </TabList>
     </Tabs>
   );

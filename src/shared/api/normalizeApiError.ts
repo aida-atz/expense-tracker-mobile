@@ -1,7 +1,5 @@
-import axios from "axios";
-import type { ApiErrorCode } from "./api.types";
-import { ApiError } from "./apiError";
-
+import { isAxiosError, isCancel } from "axios";
+import { ApiError, type ApiErrorCode } from "./apiError";
 function getErrorCode(status: number): ApiErrorCode {
   if (status >= 500) {
     return "SERVER_ERROR";
@@ -63,14 +61,14 @@ export function normalizeApiError(error: unknown): ApiError {
   if (error instanceof ApiError) {
     return error;
   }
-  if (axios.isCancel(error)) {
+  if (isCancel(error)) {
     return new ApiError({
       code: "CANCELED",
       message: errorMessages.CANCELED,
     });
   }
 
-  if (!axios.isAxiosError(error)) {
+  if (!isAxiosError(error)) {
     return new ApiError({
       code: "UNKNOWN_ERROR",
       message: errorMessages.UNKNOWN_ERROR,

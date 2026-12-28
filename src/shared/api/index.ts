@@ -1,13 +1,15 @@
 export { apiClient } from "./apiClient";
+
 export {
   clearAccessToken,
   getAccessToken,
   setAccessToken,
+  subscribeToSessionExpired,
 } from "./tokenManager";
-export { ApiError } from "./apiError";
 
-export type {
-  ApiErrorCode,
-  ApiErrorOptions,
-  ApiErrorResponse,
-} from "./api.types";
+export {
+  ApiError,
+  type ApiErrorCode,
+  type ApiErrorOptions,
+  type ApiErrorResponse,
+} from "./apiError";

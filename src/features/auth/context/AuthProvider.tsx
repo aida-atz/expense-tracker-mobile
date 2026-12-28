@@ -1,8 +1,18 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-
+import {
+  ApiError,
+  clearAccessToken,
+  subscribeToSessionExpired,
+} from "@/shared/api";
+import { useToast } from "@/shared/toast";
 import type { PropsWithChildren } from "react";
-
-import { ApiError, clearAccessToken } from "@/shared/api";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import type { AuthUser } from "../api";
 import { authService } from "../auth.service";
@@ -19,7 +29,7 @@ import {
 } from "./AuthContext";
 export function AuthProvider({ children }: PropsWithChildren) {
   const [user, setUser] = useState<AuthUser | null>(null);
-
+  const { showToast } = useToast();
   const [status, setStatus] = useState<AuthStatus>("initializing");
 
   const [isAuthBusy, setIsAuthBusy] = useState(false);
@@ -143,7 +153,41 @@ export function AuthProvider({ children }: PropsWithChildren) {
       }
     });
   }, [runAuthOperation]);
+  useLayoutEffect(() => {
+    if (status !== "authenticated") {
+      return;
+    }
 
+    const unsubscribe = subscribeToSessionExpired(() => {
+      if (operationRef.current) {
+        return;
+      }
+
+      async function handleSessionExpired() {
+        try {
+          await logout();
+
+          showToast({
+            variant: "warning",
+            title: "Session expired",
+            message: "Please sign in again to continue.",
+            duration: 5000,
+          });
+        } catch {
+          showToast({
+            variant: "error",
+            title: "Session expired",
+            message: "Unable to clear the saved session.",
+            duration: 5000,
+          });
+        }
+      }
+
+      void handleSessionExpired();
+    });
+
+    return unsubscribe;
+  }, [status, logout, showToast]);
   const isAuthenticated = status === "authenticated";
 
   const isInitializing = status === "initializing";
