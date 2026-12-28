@@ -1,6 +1,4 @@
-import type { TransactionType } from "../../api";
-
-export type TransactionFilter = "ALL" | TransactionType;
+import type { TransactionFilter } from "../../types/filters.types";
 
 export type TransactionFiltersProps = {
   search: string;

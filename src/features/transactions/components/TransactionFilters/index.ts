@@ -1,6 +1,2 @@
 export { TransactionFilters } from "./TransactionFilters";
-
-export type {
-  TransactionFilter,
-  TransactionFiltersProps,
-} from "./TransactionFilters.types";
+export type { TransactionFiltersProps } from "./TransactionFilters.types";

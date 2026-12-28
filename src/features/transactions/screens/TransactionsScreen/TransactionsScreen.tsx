@@ -12,14 +12,12 @@ import { useMemo, useState } from "react";
 import { ActivityIndicator, SectionList, View } from "react-native";
 import type { TransactionDTO } from "../../api";
 import { MonthlySummaryCard } from "../../components/MonthlySummaryCard";
-import {
-  TransactionFilters,
-  type TransactionFilter,
-} from "../../components/TransactionFilters";
+import { TransactionFilters } from "../../components/TransactionFilters";
 import { TransactionItem } from "../../components/TransactionItem";
 import { TransactionSectionHeader } from "../../components/TransactionSectionHeader";
 import { TransactionSkeleton } from "../../components/TransactionSkeleton";
 import { useInfiniteTransactions, useMonthlyReport } from "../../hooks";
+import type { TransactionFilter } from "../../types/filters.types";
 import {
   groupTransactionsByDate,
   type TransactionSection,
